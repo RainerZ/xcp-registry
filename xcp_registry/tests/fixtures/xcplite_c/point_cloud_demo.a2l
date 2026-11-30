@@ -89,13 +89,13 @@ ALIGNMENT_INT64 1
 /end TYPEDEF_STRUCTURE
 
 
-/begin TYPEDEF_STRUCTURE PointCloud "Typedef for PointCloud" 0x7D38
+/begin TYPEDEF_STRUCTURE PointCloud "Typedef for PointCloud" 0x8118
   /begin STRUCTURE_COMPONENT boundary_ M_boundary_ 0x10 /end STRUCTURE_COMPONENT
   /begin STRUCTURE_COMPONENT step_counter_ M_step_counter_ 0x18 /end STRUCTURE_COMPONENT
   /begin STRUCTURE_COMPONENT simulation_time_ M_simulation_time_ 0x20 /end STRUCTURE_COMPONENT
   /begin STRUCTURE_COMPONENT real_time_ M_real_time_ 0x28 /end STRUCTURE_COMPONENT
   /begin STRUCTURE_COMPONENT count_ M_count_ 0x30 /end STRUCTURE_COMPONENT
-  /begin STRUCTURE_COMPONENT points_ Point 0x34 MATRIX_DIM 1000 /end STRUCTURE_COMPONENT
+  /begin STRUCTURE_COMPONENT points_ Point 0x34 MATRIX_DIM 512 /end STRUCTURE_COMPONENT
 /end TYPEDEF_STRUCTURE
 
 /begin INSTANCE Parameters "Point cloud simulation parameters" ParametersT 0x80010000 /end INSTANCE
@@ -103,10 +103,32 @@ ALIGNMENT_INT64 1
 /begin MEASUREMENT real_time_ "Current real time in ns" A_UINT64 NO_COMPU_METHOD 0 0 0 1e+12  ECU_ADDRESS 0x0 ECU_ADDRESS_EXTENSION 4 READ_WRITE /begin IF_DATA XCP /begin DAQ_EVENT FIXED_EVENT_LIST EVENT 0x0 /end DAQ_EVENT /end IF_DATA /end MEASUREMENT
 /begin MEASUREMENT boundary_ "Current boundary box size in meters" FLOAT64_IEEE NO_COMPU_METHOD 0 0 -1e+12 1e+12  ECU_ADDRESS 0x0 ECU_ADDRESS_EXTENSION 5 READ_WRITE /begin IF_DATA XCP /begin DAQ_EVENT FIXED_EVENT_LIST EVENT 0x0 /end DAQ_EVENT /end IF_DATA /end MEASUREMENT
 /begin MEASUREMENT step_counter_ "Step counter" ULONG NO_COMPU_METHOD 0 0 0 4.29497e+09  ECU_ADDRESS 0x0 ECU_ADDRESS_EXTENSION 6 READ_WRITE /begin IF_DATA XCP /begin DAQ_EVENT FIXED_EVENT_LIST EVENT 0x0 /end DAQ_EVENT /end IF_DATA /end MEASUREMENT
-/begin INSTANCE points_ "Points in the cloud" Point 0x0 ECU_ADDRESS_EXTENSION 7 MATRIX_DIM 1000 READ_WRITE /begin IF_DATA XCP /begin DAQ_EVENT FIXED_EVENT_LIST EVENT 0x0 /end DAQ_EVENT /end IF_DATA /end INSTANCE
+/begin INSTANCE points_ "Points in the cloud" Point 0x0 ECU_ADDRESS_EXTENSION 7 MATRIX_DIM 512 READ_WRITE /begin IF_DATA XCP /begin DAQ_EVENT FIXED_EVENT_LIST EVENT 0x0 /end DAQ_EVENT /end IF_DATA /end INSTANCE
+/begin MEASUREMENT foxglove_point_cloud_.length "VLSD length" ULONG NO_COMPU_METHOD 0 0 0 4.29497e+09  ECU_ADDRESS 0x0 ECU_ADDRESS_EXTENSION 8 READ_WRITE /begin IF_DATA XCP /begin DAQ_EVENT FIXED_EVENT_LIST EVENT 0x0 /end DAQ_EVENT /end IF_DATA /end MEASUREMENT
+/begin BLOB foxglove_point_cloud_ "Points in the cloud as foxglove::PointCloud" 0x4 16604 ECU_ADDRESS_EXTENSION 8
+  /begin ANNOTATION ANNOTATION_LABEL "ObjectDescription" ANNOTATION_ORIGIN "application/dds"
+    /begin ANNOTATION_TEXT
+      "<DynamicObject>"
+      "<RootType>foxglove::PointCloud</RootType>"
+      "</DynamicObject>"
+      "module foxglove {"
+      "  struct Time { unsigned long sec; unsigned long nsec; };"
+      "  enum NumericType { UNKNOWN, UINT8, INT8, UINT16, INT16, UINT32, INT32, FLOAT32, FLOAT64, FLOAT16 };"
+      "  struct PackedElementField { string name; unsigned long offset; NumericType type; };"
+      "  struct Vector3 { double x; double y; double z; };"
+      "  struct Quaternion { double x; double y; double z; double w; };"
+      "  struct Pose { Vector3 position; Quaternion orientation; };"
+      "  struct PointCloud { Time timestamp; string frame_id; Pose pose; unsigned long point_stride; sequence<PackedElementField> fields; sequence<octet> data; };"
+      "};"
+    /end ANNOTATION_TEXT
+  /end ANNOTATION
+  /begin ANNOTATION ANNOTATION_LABEL "IsVlsd" ANNOTATION_ORIGIN "" /begin ANNOTATION_TEXT "true" /end ANNOTATION_TEXT /end ANNOTATION
+  /begin ANNOTATION ANNOTATION_LABEL "MaxBufferNeeded" ANNOTATION_ORIGIN "" /begin ANNOTATION_TEXT "16604" /end ANNOTATION_TEXT /end ANNOTATION
+  /begin ANNOTATION ANNOTATION_LABEL "VlsdLength" ANNOTATION_ORIGIN "" /begin ANNOTATION_TEXT "foxglove_point_cloud_.length" /end ANNOTATION_TEXT /end ANNOTATION
+ /begin IF_DATA XCP /begin DAQ_EVENT FIXED_EVENT_LIST EVENT 0x0 /end DAQ_EVENT /end IF_DATA /end BLOB
 
 /* Typedefs */
-/begin TYPEDEF_CHARACTERISTIC C_max_points "Maximum number of points in the cloud" VALUE U32 0 NO_COMPU_METHOD 1 1000 PHYS_UNIT "points" /end TYPEDEF_CHARACTERISTIC
+/begin TYPEDEF_CHARACTERISTIC C_max_points "Maximum number of points in the cloud" VALUE U32 0 NO_COMPU_METHOD 1 512 PHYS_UNIT "points" /end TYPEDEF_CHARACTERISTIC
 /begin TYPEDEF_CHARACTERISTIC C_boundary "boundary_ box size in meters" VALUE F64 0 NO_COMPU_METHOD 0.1 100 PHYS_UNIT "m" /end TYPEDEF_CHARACTERISTIC
 /begin TYPEDEF_CHARACTERISTIC C_gravity "Gravity in meters per second squared" VALUE F64 0 NO_COMPU_METHOD 0 1000 PHYS_UNIT "m/s²" /end TYPEDEF_CHARACTERISTIC
 /begin TYPEDEF_CHARACTERISTIC C_min_radius "Minimum point radius in meters" VALUE F64 0 NO_COMPU_METHOD 0.01 1 PHYS_UNIT "m" /end TYPEDEF_CHARACTERISTIC
@@ -129,7 +151,7 @@ ALIGNMENT_INT64 1
 /* Groups */
 /begin GROUP Parameters "Calibration Segment" ROOT /begin REF_CHARACTERISTIC /end REF_CHARACTERISTIC /end GROUP
 /begin GROUP Parameters "Calibration Segment" ROOT /begin REF_CHARACTERISTIC Parameters /end REF_CHARACTERISTIC /end GROUP
-/begin GROUP step "Measurement event group"  /begin REF_MEASUREMENT count_ real_time_ boundary_ step_counter_ points_ /end REF_MEASUREMENT /end GROUP
+/begin GROUP step "Measurement event group"  /begin REF_MEASUREMENT count_ real_time_ boundary_ step_counter_ points_ foxglove_point_cloud_.length foxglove_point_cloud_ /end REF_MEASUREMENT /end GROUP
 
 /* Conversions */
 
@@ -139,7 +161,7 @@ ALIGNMENT_INT64 1
 /begin GROUP Events "Events" ROOT /begin SUB_GROUP step /end SUB_GROUP /end GROUP
 
 /begin MOD_PAR ""
-EPK "19_39_15" ADDR_EPK 0x80000000
+EPK "22_29_12" ADDR_EPK 0x80000000
 /begin MEMORY_SEGMENT epk "" DATA FLASH INTERN 0x80000000 32 -1 -1 -1 -1 -1
 /begin IF_DATA XCP
   /begin SEGMENT 0 /* number */ 2 /* pages */ 0 /*addr_ext*/ 0 0
@@ -163,7 +185,7 @@ EPK "19_39_15" ADDR_EPK 0x80000000
 
 /begin IF_DATA XCP
 /begin PROTOCOL_LAYER
- 0x104 1000 2000 0 0 0 0 0 248 1024 BYTE_ORDER_MSB_LAST ADDRESS_GRANULARITY_BYTE
+ 0x104 1000 2000 0 0 0 0 0 248 1464 BYTE_ORDER_MSB_LAST ADDRESS_GRANULARITY_BYTE
 OPTIONAL_CMD GET_COMM_MODE_INFO
 OPTIONAL_CMD GET_ID
 OPTIONAL_CMD SET_REQUEST

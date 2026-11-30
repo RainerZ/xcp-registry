@@ -4,7 +4,7 @@
     "name": "point_cloud_demo",
     "description": "created from a2lfile project point_cloud_demo",
     "version": {
-      "epk": "19_39_15",
+      "epk": "22_29_12",
       "epk_addr": 2147483648
     }
   },
@@ -55,7 +55,7 @@
             "unit": "points",
             "comment": "Maximum number of points in the cloud",
             "min": 1.0,
-            "max": 1000.0
+            "max": 512.0
           },
           "offset": 0
         },
@@ -363,7 +363,7 @@
             "value_type": {
               "TypeDef": "Point"
             },
-            "x_dim": 1000
+            "x_dim": 512
           },
           "mc_support_data": {
             "object_type": "Unspecified"
@@ -371,7 +371,7 @@
           "offset": 52
         }
       ],
-      "size": 32056
+      "size": 33048
     }
   ],
   "instance_list": [
@@ -448,6 +448,44 @@
       }
     },
     {
+      "name": "foxglove_point_cloud_.length",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "comment": "VLSD length",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr_ext": 8
+      }
+    },
+    {
+      "name": "foxglove_point_cloud_",
+      "dim_type": {
+        "value_type": {
+          "Blob": "<DynamicObject>\n<RootType>foxglove::PointCloud</RootType>\n</DynamicObject>\nmodule foxglove {\n  struct Time { unsigned long sec; unsigned long nsec; };\n  enum NumericType { UNKNOWN, UINT8, INT8, UINT16, INT16, UINT32, INT32, FLOAT32, FLOAT64, FLOAT16 };\n  struct PackedElementField { string name; unsigned long offset; NumericType type; };\n  struct Vector3 { double x; double y; double z; };\n  struct Quaternion { double x; double y; double z; double w; };\n  struct Pose { Vector3 position; Quaternion orientation; };\n  struct PointCloud { Time timestamp; string frame_id; Pose pose; unsigned long point_stride; sequence<PackedElementField> fields; sequence<octet> data; };\n};"
+        },
+        "x_dim": 16604
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "comment": "Points in the cloud as foxglove::PointCloud"
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 4,
+        "a2l_addr_ext": 8
+      }
+    },
+    {
       "name": "Parameters",
       "dim_type": {
         "value_type": {
@@ -469,7 +507,7 @@
         "value_type": {
           "TypeDef": "Point"
         },
-        "x_dim": 1000
+        "x_dim": 512
       },
       "mc_support_data": {
         "object_type": "Measurement",

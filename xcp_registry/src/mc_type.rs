@@ -200,15 +200,16 @@ impl McValueType {
     }
 
     /// Get the size of the type in bytes, 1 for a `TypeDef`, whose size is not known here
+    /// 1 for a `Blob`, its size in bytes is the x dimension
     /// # Panics
-    /// For `Blob` and `Unknown`
+    /// For `Unknown`
     pub fn get_size(&self) -> usize {
         match self {
             McValueType::Ubyte | McValueType::Sbyte | McValueType::Bool => 1,
             McValueType::Uword | McValueType::Sword => 2,
             McValueType::Ulong | McValueType::Slong | McValueType::Float32Ieee => 4,
             McValueType::Ulonglong | McValueType::Slonglong | McValueType::Float64Ieee => 8,
-            McValueType::Blob(_) => panic!("get_size: Unknown blob size"),
+            McValueType::Blob(_) => 1,
             McValueType::TypeDef(_) => {
                 log::error!("get_size: TypeDef instance size unknown");
                 1
@@ -365,5 +366,8 @@ mod mc_type_tests {
         let byte: u8 = 0;
         let t2 = byte.get_type();
         assert_eq!(t2, McValueType::Ubyte);
+
+        let blob = McDimType::new(McValueType::new_blob("idl"), 100, 1);
+        assert_eq!(blob.get_size(), 100);
     }
 }

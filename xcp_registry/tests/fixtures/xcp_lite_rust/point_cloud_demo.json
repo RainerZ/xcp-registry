@@ -225,6 +225,26 @@
       }
     },
     {
+      "name": "point_cloud",
+      "dim_type": {
+        "value_type": {
+          "Blob": "<DynamicObject> \n<RootType>Vector::PointCloud</RootType>\n</DynamicObject>\nmodule Vector {\nstruct Point {\nfloat x;\nfloat y;\nfloat z;\n};\n  struct PointCloud {\nsequence<Point> points;\n  };\n};"
+        },
+        "x_dim": 248
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "comment": "point cloud demo"
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 65536,
+        "a2l_addr_ext": 2
+      }
+    },
+    {
       "name": "point_cloud_params",
       "dim_type": {
         "value_type": {

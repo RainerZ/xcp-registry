@@ -624,6 +624,47 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
     } // for measurement
 
     //----------------------------------------------------------------------------------------------------------------
+    // Blobs
+    // Objects of variable size (VLSD) with the CANape IDL annotation ObjectDescription, as written by xcp-lite and XCPlite
+    // The text of the annotation is stored in McValueType::Blob, its lines separated by '\n'
+
+    for blob in &module.blob {
+        let name = blob.get_name().to_string();
+        let text = blob
+            .annotation
+            .iter()
+            .find(|a| a.annotation_label.as_ref().is_some_and(|l| l.label == "ObjectDescription"))
+            .and_then(|a| a.annotation_text.as_ref())
+            .map(|t| t.annotation_text_list.join("\n"));
+        let Some(text) = text else {
+            warn!("BLOB {} skipped, it has no ObjectDescription annotation", name);
+            continue;
+        };
+        let size = match u16::try_from(blob.size) {
+            Ok(size) if size > 0 => size,
+            _ => {
+                warn!("BLOB {} skipped, size {} out of range 1..65535", name, blob.size);
+                continue;
+            }
+        };
+        let event_id = get_event_id_from_ifdata(&blob.if_data);
+        if event_id.is_none() {
+            warn!("BLOB {} has no event id", name);
+        }
+        let addr_ext = blob.ecu_address_extension.as_ref().map(|a| a.extension).unwrap_or(0);
+        let Ok(addr_ext) = u8::try_from(addr_ext) else {
+            warn!("BLOB {} skipped, address extension {} out of range", name, addr_ext);
+            continue;
+        };
+        let address = new_mc_address_from_a2l(registry, blob.start_address, addr_ext, event_id, convert_a2l_address);
+        let mc_support_data = McSupportData::new(McObjectType::Measurement).set_comment(blob.long_identifier.clone());
+        let dim_type = McDimType::new(McValueType::new_blob(text), size, 1);
+        if let Err(e) = registry.instance_list.add_instance(name, dim_type, mc_support_data, address) {
+            warn!("Failed to add BLOB instance: {}", e);
+        }
+    } // for blob
+
+    //----------------------------------------------------------------------------------------------------------------
     // Axis
 
     // @@@@@ TODO Implement axis
