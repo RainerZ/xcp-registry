@@ -15,6 +15,10 @@ minor version may contain breaking changes.
   written by xcp-lite and XCPlite) are loaded as measurement instances of value type `McValueType::Blob`, the x
   dimension is the size in bytes. The text of the annotation is stored in the `Blob` value, its lines separated by
   `'\n'`. `BLOB` objects without this annotation, or larger than 65535 bytes, are skipped with a warning.
+- `Registry::set_flatten_array_limit`: arrays of structs with more elements than the limit are not unrolled by
+  `flatten_typedefs` (and `load_a2l` with `flatten_typedefs`), they stay one instance of the typedef with its array
+  dimensions, and the typedefs they refer to stay in the typedef list. The default `None` unrolls all arrays as before.
+- `McTypeDefList::retain`.
 
 ### Changed
 

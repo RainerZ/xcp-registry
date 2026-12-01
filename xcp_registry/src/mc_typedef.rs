@@ -105,6 +105,13 @@ impl McTypeDefList {
     pub fn clear(&mut self) {
         self.0.clear();
     }
+    /// Keep only the type definitions for which `f` returns true
+    pub fn retain<F>(&mut self, f: F)
+    where
+        F: FnMut(&McTypeDef) -> bool,
+    {
+        self.0.retain(f);
+    }
     /// Find a type definition by name, for modification
     pub fn find_typedef_mut(&mut self, name: &str) -> Option<&mut McTypeDef> {
         self.0.iter_mut().find(|i| i.name == name)

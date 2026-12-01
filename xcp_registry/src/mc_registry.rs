@@ -122,6 +122,11 @@ pub struct Registry {
     #[serde(skip_deserializing)]
     flatten_typedefs: bool,
 
+    // Arrays of structs with more elements are not unrolled when flattening, None = no limit
+    #[serde(skip_serializing)]
+    #[serde(skip_deserializing)]
+    flatten_array_limit: Option<usize>,
+
     // Prefix name wit application name when writing A2L
     #[serde(skip_serializing)]
     #[serde(skip_deserializing)]
@@ -169,6 +174,7 @@ impl Registry {
     pub fn new() -> Registry {
         Registry {
             flatten_typedefs: false,
+            flatten_array_limit: None,
             prefix_names: false,
             a2ml_mode: McA2mlMode::Include,
             application: McApplication::new(),
@@ -228,6 +234,17 @@ impl Registry {
     /// Get the flatten typedefs mode, see [`Registry::set_flatten_typedefs_mode`]
     pub fn get_flatten_typedefs_mode(&self) -> bool {
         self.flatten_typedefs
+    }
+
+    /// Limit the number of elements of an array of structs which is unrolled when flattening, see [`Registry::flatten_typedefs`]
+    /// An array of structs with more elements is kept as one instance of the typedef with its array dimensions,
+    /// the typedefs it refers to are kept in the typedef list. None (default) unrolls all arrays.
+    pub fn set_flatten_array_limit(&mut self, limit: Option<usize>) {
+        self.flatten_array_limit = limit;
+    }
+    /// Get the array limit for flattening, see [`Registry::set_flatten_array_limit`]
+    pub fn get_flatten_array_limit(&self) -> Option<usize> {
+        self.flatten_array_limit
     }
 
     /// Prefix name with application name when writing A2L
@@ -328,6 +345,7 @@ impl Registry {
     //---------------------------------------------------------------------------------------------------------
 
     /// Collapses all typedefs to measurement and calibration objects with mangled names
+    /// Arrays of structs with more elements than the limit set with [`Registry::set_flatten_array_limit`] are kept
     pub fn flatten_typedefs(&mut self) {
         flatten_registry(self);
     }

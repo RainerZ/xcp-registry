@@ -309,6 +309,8 @@ pub fn close() {
 // by element, each element getting a dotted index suffix (`name._i`, or `name._iy_ix` for a 2D
 // matrix) and an address offset of `element_index * typedef.size`. The dotted `._i` form is used
 // because the A2L writer sanitizes `[` / `]` to `_`.
+// An array of structs with more elements than the flatten array limit of the registry is not unrolled, it is kept as
+// one instance of the typedef with its array dimensions.
 #[allow(clippy::too_many_arguments)]
 fn expand_typedef_slot(
     reg: &Registry,
@@ -318,6 +320,7 @@ fn expand_typedef_slot(
     root_instance_address: &McAddress,
     base_offset: i32,
     dim_type: &McDimType,
+    mc_support_data: &McSupportData,
     typedef: &McTypeDef,
 ) {
     let [x_dim, y_dim] = dim_type.get_dim();
@@ -331,6 +334,25 @@ fn expand_typedef_slot(
     // Array or matrix of structs: unroll element by element.
     let columns = x_dim.max(1);
     let rows = y_dim.max(1);
+
+    // Too many elements: keep the array of structs as one instance of the typedef
+    let element_count = columns as usize * rows as usize;
+    if let Some(limit) = reg.get_flatten_array_limit() {
+        if element_count > limit {
+            log::info!(
+                "Array of structs {} [{}] of {} has more than {} elements, not unrolled",
+                base_name,
+                element_count,
+                typedef.get_name(),
+                limit
+            );
+            let mut address = *root_instance_address;
+            address.add_addr_offset(base_offset);
+            let _ = new_instances.add_instance(base_name.to_string(), dim_type.clone(), mc_support_data.clone(), address);
+            return;
+        }
+    }
+
     let stride = i32::try_from(typedef.size).expect("Typedef size exceeds i32::MAX");
     for iy in 0..rows {
         for ix in 0..columns {
@@ -371,6 +393,7 @@ fn collect_flattened_instances(
                 root_instance_address,
                 root_address_offset + field.offset as i32,
                 &field.dim_type,
+                &field.mc_support_data,
                 field_typedef,
             );
         } else {
@@ -397,6 +420,7 @@ fn create_flattened_instance_list(reg: &mut Registry, typedef_index: &HashMap<&'
                     instance.get_address(),
                     0,
                     instance.get_dim_type(),
+                    instance.get_mc_support_data(),
                     reg.typedef_list.get(*i).unwrap(),
                 );
             } else {
@@ -410,7 +434,23 @@ fn create_flattened_instance_list(reg: &mut Registry, typedef_index: &HashMap<&'
     flat_instance_list
 }
 
+// Names of the typedefs used by the instances of `instance_list`, and of the typedefs they use, recursively
+fn referenced_typedefs(reg: &Registry, instance_list: &McInstanceList) -> std::collections::HashSet<&'static str> {
+    let mut referenced = std::collections::HashSet::new();
+    let mut pending: Vec<&'static str> = instance_list.into_iter().filter_map(|instance| instance.get_typedef_name()).collect();
+    while let Some(name) = pending.pop() {
+        if referenced.insert(name) {
+            if let Some(typedef) = reg.typedef_list.find_typedef(name) {
+                pending.extend(typedef.fields.iter().filter_map(|field| field.get_typedef_name()));
+            }
+        }
+    }
+    referenced
+}
+
 /// Replace all instances of a typedef in `reg` by instances of basic type, one for each leaf field, with mangled names (`instance.field`, `instance._i.field` for array elements)
+/// Arrays of structs with more elements than the limit set with [`Registry::set_flatten_array_limit`] are kept as instances of
+/// their typedef, the typedefs they refer to stay in the typedef list, all other typedefs are removed
 /// # Panics
 /// If a typedef refers to a typedef which is not in the registry
 pub fn flatten_registry(reg: &mut Registry) {
@@ -427,7 +467,8 @@ pub fn flatten_registry(reg: &mut Registry) {
     // log::Info!("{:#?}", typedef_index);
 
     reg.instance_list = create_flattened_instance_list(reg, typedef_index);
-    reg.typedef_list.clear();
+    let referenced = referenced_typedefs(reg, &reg.instance_list);
+    reg.typedef_list.retain(|typedef| referenced.contains(typedef.get_name()));
     // for i in &reg.instance_list {
     //     log::info!("  + {}: {:?} {}", i.name, i.dim_type.value_type, i.address.get_addr_offset());
     // }
@@ -519,5 +560,95 @@ mod flatten_tests {
 
         // 7 leaves from outer (3 * 2 + 1) plus 4 from arr (2 * 2)
         assert_eq!(reg.instance_list.len(), 11);
+    }
+
+    // Arrays of structs with more elements than the flatten array limit are kept as one instance of their typedef,
+    // as a nested typedef field and as a top-level instance, smaller arrays are still unrolled
+    #[test]
+    fn flatten_array_limit() {
+        let mut reg = Registry::new();
+        reg.set_flatten_array_limit(Some(2));
+        let mea = McSupportData::new(McObjectType::Measurement);
+
+        // typedef Leaf { v: u8 @0 }  size 1
+        reg.add_typedef("Leaf", 1).unwrap();
+        reg.add_typedef_field("Leaf", "v", McDimType::new(McValueType::Ubyte, 1, 1), mea.clone(), 0).unwrap();
+        // typedef Point { x: f32 @0, leaf: Leaf @4 }  size 8
+        reg.add_typedef("Point", 8).unwrap();
+        reg.add_typedef_field("Point", "x", McDimType::new(McValueType::Float32Ieee, 1, 1), mea.clone(), 0).unwrap();
+        reg.add_typedef_field("Point", "leaf", McDimType::new(McValueType::new_typedef("Leaf"), 1, 1), mea.clone(), 4)
+            .unwrap();
+        // typedef Cloud { count: u32 @0, few: [Point; 2] @4, many: [Point; 3] @20 }  size 44
+        reg.add_typedef("Cloud", 44).unwrap();
+        reg.add_typedef_field("Cloud", "count", McDimType::new(McValueType::Ulong, 1, 1), mea.clone(), 0).unwrap();
+        reg.add_typedef_field("Cloud", "few", McDimType::new(McValueType::new_typedef("Point"), 2, 1), mea.clone(), 4)
+            .unwrap();
+        reg.add_typedef_field("Cloud", "many", McDimType::new(McValueType::new_typedef("Point"), 3, 1), mea.clone(), 20)
+            .unwrap();
+        // typedef Unused { u: u8 @0 }  size 1
+        reg.add_typedef("Unused", 1).unwrap();
+        reg.add_typedef_field("Unused", "u", McDimType::new(McValueType::Ubyte, 1, 1), mea.clone(), 0).unwrap();
+
+        let address = |offset| McAddress::new_calseg_rel("seg", offset);
+        let add = |reg: &mut Registry, name: &'static str, typedef: &'static str, x_dim: u16, y_dim: u16, offset: i32| {
+            reg.instance_list
+                .add_instance(name, McDimType::new(McValueType::new_typedef(typedef), x_dim, y_dim), mea.clone(), address(offset))
+                .unwrap();
+        };
+        add(&mut reg, "cloud", "Cloud", 1, 1, 0x100);
+        add(&mut reg, "points", "Point", 3, 1, 0x200);
+        add(&mut reg, "matrix", "Point", 2, 2, 0x300);
+        add(&mut reg, "pair", "Point", 2, 1, 0x400);
+
+        flatten_registry(&mut reg);
+
+        let instance = |name: &str| {
+            reg.instance_list
+                .get_instance(name, McObjectType::Measurement, None)
+                .unwrap_or_else(|| panic!("instance '{}' not found", name))
+        };
+
+        // Arrays up to the limit are unrolled
+        assert_eq!(instance("cloud.few._1.x").get_address().get_addr_offset(), 0x100 + 4 + 8);
+        assert_eq!(instance("cloud.few._1.leaf.v").get_address().get_addr_offset(), 0x100 + 4 + 8 + 4);
+        assert_eq!(instance("pair._0.x").get_address().get_addr_offset(), 0x400);
+        assert!(reg.instance_list.get_instance("pair", McObjectType::Measurement, None).is_none());
+
+        // Larger arrays are kept with their typedef, dimensions and offset, nested or top-level, 1D or 2D
+        for (name, offset, dim) in [("cloud.many", 0x100 + 20, [3, 1]), ("points", 0x200, [3, 1]), ("matrix", 0x300, [2, 2])] {
+            let kept = instance(name);
+            assert_eq!(kept.get_typedef_name(), Some("Point"), "{}", name);
+            assert_eq!([kept.x_dim(), kept.y_dim()], dim, "{}", name);
+            assert_eq!(kept.get_address().get_addr_offset(), offset, "{}", name);
+        }
+        assert!(reg.instance_list.get_instance("cloud.many._0.x", McObjectType::Measurement, None).is_none());
+
+        // The typedefs the kept instances refer to stay, recursively, the others are removed
+        let mut typedefs: Vec<&str> = reg.typedef_list.into_iter().map(|t| t.get_name()).collect();
+        typedefs.sort_unstable();
+        assert_eq!(typedefs, ["Leaf", "Point"]);
+
+        // cloud: count + few 2 * 2 leaves + many, points, matrix, pair 2 * 2 leaves
+        assert_eq!(reg.instance_list.len(), 1 + 4 + 1 + 1 + 1 + 4);
+    }
+
+    // Without a limit, all arrays are unrolled and all typedefs are removed
+    #[test]
+    fn flatten_without_array_limit() {
+        let mut reg = Registry::new();
+        let mea = McSupportData::new(McObjectType::Measurement);
+        reg.add_typedef("Point", 4).unwrap();
+        reg.add_typedef_field("Point", "x", McDimType::new(McValueType::Float32Ieee, 1, 1), mea.clone(), 0).unwrap();
+        reg.instance_list
+            .add_instance(
+                "points",
+                McDimType::new(McValueType::new_typedef("Point"), 1000, 1),
+                mea,
+                McAddress::new_calseg_rel("seg", 0),
+            )
+            .unwrap();
+        flatten_registry(&mut reg);
+        assert_eq!(reg.instance_list.len(), 1000);
+        assert!(reg.typedef_list.is_empty());
     }
 }
