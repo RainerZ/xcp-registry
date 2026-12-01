@@ -4,13 +4,13 @@
     "name": "point_cloud_demo",
     "description": "created from a2lfile project point_cloud_demo",
     "version": {
-      "epk": "22_29_12",
+      "epk": "11_11_01",
       "epk_addr": 2147483648
     }
   },
   "event_list": [
     {
-      "name": "step",
+      "name": "point_cloud",
       "index": 0,
       "id": 0,
       "target_cycle_time_ns": 0,
@@ -30,182 +30,25 @@
       "number": 0
     },
     {
-      "name": "Parameters",
+      "name": "LidarSimParams",
       "index": 1,
       "addr": 2147549184,
       "addr_ext": 0,
       "mem_addr": 0,
-      "size": 80,
+      "size": 72,
       "number": 1
+    },
+    {
+      "name": "BouncingSimParams",
+      "index": 2,
+      "addr": 2147614720,
+      "addr_ext": 0,
+      "mem_addr": 0,
+      "size": 88,
+      "number": 2
     }
   ],
   "typedef_list": [
-    {
-      "name": "ParametersT",
-      "fields": [
-        {
-          "name": "max_points",
-          "dim_type": {
-            "value_type": "Ulong",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Characteristic",
-            "unit": "points",
-            "comment": "Maximum number of points in the cloud",
-            "min": 1.0,
-            "max": 512.0
-          },
-          "offset": 0
-        },
-        {
-          "name": "boundary",
-          "dim_type": {
-            "value_type": "Float64Ieee",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Characteristic",
-            "unit": "m",
-            "comment": "boundary_ box size in meters",
-            "min": 0.1,
-            "max": 100.0
-          },
-          "offset": 8
-        },
-        {
-          "name": "gravity",
-          "dim_type": {
-            "value_type": "Float64Ieee",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Characteristic",
-            "unit": "m/s²",
-            "comment": "Gravity in meters per second squared",
-            "min": 0.0,
-            "max": 1000.0
-          },
-          "offset": 64
-        },
-        {
-          "name": "min_radius",
-          "dim_type": {
-            "value_type": "Float64Ieee",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Characteristic",
-            "unit": "m",
-            "comment": "Minimum point radius in meters",
-            "min": 0.01,
-            "max": 1.0
-          },
-          "offset": 16
-        },
-        {
-          "name": "max_radius",
-          "dim_type": {
-            "value_type": "Float64Ieee",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Characteristic",
-            "unit": "m",
-            "comment": "Maximum point radius in meters",
-            "min": 0.01,
-            "max": 1.0
-          },
-          "offset": 24
-        },
-        {
-          "name": "min_velocity",
-          "dim_type": {
-            "value_type": "Float64Ieee",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Characteristic",
-            "unit": "m/s",
-            "comment": "Minimum point velocity in meters per second",
-            "min": 0.001,
-            "max": 10.0
-          },
-          "offset": 32
-        },
-        {
-          "name": "max_velocity",
-          "dim_type": {
-            "value_type": "Float64Ieee",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Characteristic",
-            "unit": "m/s",
-            "comment": "Maximum point velocity in meters per second",
-            "min": 0.001,
-            "max": 10.0
-          },
-          "offset": 40
-        },
-        {
-          "name": "ttl_min",
-          "dim_type": {
-            "value_type": "Float64Ieee",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Characteristic",
-            "unit": "s",
-            "comment": "Minimum time to live for points in seconds",
-            "min": 0.1,
-            "max": 60.0
-          },
-          "offset": 48
-        },
-        {
-          "name": "ttl_max",
-          "dim_type": {
-            "value_type": "Float64Ieee",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Characteristic",
-            "unit": "s",
-            "comment": "Maximum time to live for points in seconds",
-            "min": 0.1,
-            "max": 60.0
-          },
-          "offset": 56
-        },
-        {
-          "name": "cycle_time_us",
-          "dim_type": {
-            "value_type": "Ulong",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Characteristic",
-            "unit": "us",
-            "comment": "Cycle time of a simulation step in microseconds",
-            "min": 0.0,
-            "max": 1000000.0
-          },
-          "offset": 72
-        }
-      ],
-      "size": 80
-    },
     {
       "name": "Point",
       "fields": [
@@ -219,7 +62,7 @@
           "mc_support_data": {
             "object_type": "Measurement",
             "unit": "m",
-            "comment": "X coordinate of the point",
+            "comment": "X coordinate",
             "min": -1000000000000.0,
             "max": 1000000000000.0
           },
@@ -235,7 +78,7 @@
           "mc_support_data": {
             "object_type": "Measurement",
             "unit": "m",
-            "comment": "Y coordinate of the point",
+            "comment": "Y coordinate",
             "min": -1000000000000.0,
             "max": 1000000000000.0
           },
@@ -251,14 +94,14 @@
           "mc_support_data": {
             "object_type": "Measurement",
             "unit": "m",
-            "comment": "Z coordinate of the point",
+            "comment": "Z coordinate",
             "min": -1000000000000.0,
             "max": 1000000000000.0
           },
           "offset": 8
         },
         {
-          "name": "r",
+          "name": "intensity",
           "dim_type": {
             "value_type": "Float32Ieee",
             "x_dim": 1,
@@ -266,123 +109,369 @@
           },
           "mc_support_data": {
             "object_type": "Measurement",
-            "unit": "m",
-            "comment": "Radius of the point",
+            "comment": "Intensity, depends on the source",
             "min": -1000000000000.0,
             "max": 1000000000000.0
           },
           "offset": 12
         }
       ],
-      "size": 32
+      "size": 16
     },
     {
-      "name": "PointCloud",
+      "name": "LidarSimParamsT",
       "fields": [
         {
-          "name": "boundary_",
-          "dim_type": {
-            "value_type": "Float64Ieee",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Measurement",
-            "unit": "m",
-            "comment": "Current boundary box size in meters",
-            "min": -1000000000000.0,
-            "max": 1000000000000.0
-          },
-          "offset": 16
-        },
-        {
-          "name": "step_counter_",
-          "dim_type": {
-            "value_type": "Ulong",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Measurement",
-            "comment": "Global step counter",
-            "min": 0.0,
-            "max": 4294970000.0
-          },
-          "offset": 24
-        },
-        {
-          "name": "simulation_time_",
-          "dim_type": {
-            "value_type": "Ulonglong",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Measurement",
-            "unit": "s",
-            "comment": "Last simulation step time in seconds",
-            "min": 0.0,
-            "max": 1000000000000.0
-          },
-          "offset": 32
-        },
-        {
-          "name": "real_time_",
-          "dim_type": {
-            "value_type": "Ulonglong",
-            "x_dim": 1,
-            "y_dim": 1
-          },
-          "mc_support_data": {
-            "object_type": "Measurement",
-            "unit": "s",
-            "comment": "Current real time in seconds",
-            "min": 0.0,
-            "max": 1000000000000.0
-          },
-          "offset": 40
-        },
-        {
-          "name": "count_",
+          "name": "rings",
           "dim_type": {
             "value_type": "Uword",
             "x_dim": 1,
             "y_dim": 1
           },
           "mc_support_data": {
-            "object_type": "Measurement",
-            "comment": "Current number of points in the cloud",
+            "object_type": "Characteristic",
+            "comment": "Number of laser rings, 1 = 2D scanner",
+            "min": 1.0,
+            "max": 64.0
+          },
+          "offset": 0
+        },
+        {
+          "name": "columns",
+          "dim_type": {
+            "value_type": "Uword",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "comment": "Measurements per ring and revolution",
+            "min": 16.0,
+            "max": 4096.0
+          },
+          "offset": 2
+        },
+        {
+          "name": "rotation_rate",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "Hz",
+            "comment": "Revolutions per second",
+            "min": 1.0,
+            "max": 50.0
+          },
+          "offset": 8
+        },
+        {
+          "name": "fov_up",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "deg",
+            "comment": "Elevation of the upper ring",
+            "min": -90.0,
+            "max": 90.0
+          },
+          "offset": 16
+        },
+        {
+          "name": "fov_down",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "deg",
+            "comment": "Elevation of the lower ring",
+            "min": -90.0,
+            "max": 90.0
+          },
+          "offset": 24
+        },
+        {
+          "name": "min_range",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "m",
+            "comment": "Minimum range",
             "min": 0.0,
-            "max": 65535.0
+            "max": 10.0
+          },
+          "offset": 32
+        },
+        {
+          "name": "max_range",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "m",
+            "comment": "Maximum range",
+            "min": 1.0,
+            "max": 200.0
+          },
+          "offset": 40
+        },
+        {
+          "name": "range_noise",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "m",
+            "comment": "Standard deviation of the range noise",
+            "min": 0.0,
+            "max": 1.0
           },
           "offset": 48
         },
         {
-          "name": "points_",
+          "name": "sensor_height",
           "dim_type": {
-            "value_type": {
-              "TypeDef": "Point"
-            },
-            "x_dim": 512
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
           },
           "mc_support_data": {
-            "object_type": "Unspecified"
+            "object_type": "Characteristic",
+            "unit": "m",
+            "comment": "Height of the sensor above ground",
+            "min": 0.0,
+            "max": 3.9
           },
-          "offset": 52
+          "offset": 56
+        },
+        {
+          "name": "object_speed",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "comment": "Speed factor of the moving objects",
+            "min": 0.0,
+            "max": 10.0
+          },
+          "offset": 64
         }
       ],
-      "size": 33048
+      "size": 72
+    },
+    {
+      "name": "BouncingSimParamsT",
+      "fields": [
+        {
+          "name": "max_points",
+          "dim_type": {
+            "value_type": "Ulong",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "comment": "Maximum number of particles",
+            "min": 1.0,
+            "max": 512.0
+          },
+          "offset": 0
+        },
+        {
+          "name": "boundary",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "m",
+            "comment": "Half size of the box",
+            "min": 0.1,
+            "max": 100.0
+          },
+          "offset": 8
+        },
+        {
+          "name": "min_radius",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "m",
+            "comment": "Minimum particle radius",
+            "min": 0.01,
+            "max": 1.0
+          },
+          "offset": 16
+        },
+        {
+          "name": "max_radius",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "m",
+            "comment": "Maximum particle radius",
+            "min": 0.01,
+            "max": 1.0
+          },
+          "offset": 24
+        },
+        {
+          "name": "min_velocity",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "m/s",
+            "comment": "Minimum particle velocity",
+            "min": 0.001,
+            "max": 10.0
+          },
+          "offset": 32
+        },
+        {
+          "name": "max_velocity",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "m/s",
+            "comment": "Maximum particle velocity",
+            "min": 0.001,
+            "max": 10.0
+          },
+          "offset": 40
+        },
+        {
+          "name": "ttl_min",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "s",
+            "comment": "Minimum time to live",
+            "min": 0.1,
+            "max": 60.0
+          },
+          "offset": 48
+        },
+        {
+          "name": "ttl_max",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "s",
+            "comment": "Maximum time to live",
+            "min": 0.1,
+            "max": 60.0
+          },
+          "offset": 56
+        },
+        {
+          "name": "gravity",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "m/s²",
+            "comment": "Gravity",
+            "min": 0.0,
+            "max": 100.0
+          },
+          "offset": 64
+        },
+        {
+          "name": "cycle_time_us",
+          "dim_type": {
+            "value_type": "Ulong",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "us",
+            "comment": "Simulation step",
+            "min": 100.0,
+            "max": 100000.0
+          },
+          "offset": 72
+        },
+        {
+          "name": "frame_rate",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "Hz",
+            "comment": "Frames per second",
+            "min": 1.0,
+            "max": 1000.0
+          },
+          "offset": 80
+        }
+      ],
+      "size": 88
     }
   ],
   "instance_list": [
     {
-      "name": "count_",
+      "name": "point_count",
       "dim_type": {
         "value_type": "Uword"
       },
       "mc_support_data": {
         "object_type": "Measurement",
-        "comment": "Current point count",
+        "comment": "Number of points in the point cloud",
         "min": 0.0,
         "max": 65535.0
       },
@@ -394,61 +483,7 @@
       }
     },
     {
-      "name": "real_time_",
-      "dim_type": {
-        "value_type": "Ulonglong"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Current real time in ns",
-        "min": 0.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 0,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr_ext": 4
-      }
-    },
-    {
-      "name": "boundary_",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Current boundary box size in meters",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 0,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr_ext": 5
-      }
-    },
-    {
-      "name": "step_counter_",
-      "dim_type": {
-        "value_type": "Ulong"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Step counter",
-        "min": 0.0,
-        "max": 4294970000.0
-      },
-      "address": {
-        "event_id": 0,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr_ext": 6
-      }
-    },
-    {
-      "name": "foxglove_point_cloud_.length",
+      "name": "foxglove_point_cloud.length",
       "dim_type": {
         "value_type": "Ulong"
       },
@@ -462,39 +497,41 @@
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr_ext": 8
+        "a2l_addr_ext": 5
       }
     },
     {
-      "name": "foxglove_point_cloud_",
+      "name": "foxglove_point_cloud",
       "dim_type": {
         "value_type": {
-          "Blob": "<DynamicObject>\n<RootType>foxglove::PointCloud</RootType>\n</DynamicObject>\nmodule foxglove {\n  struct Time { unsigned long sec; unsigned long nsec; };\n  enum NumericType { UNKNOWN, UINT8, INT8, UINT16, INT16, UINT32, INT32, FLOAT32, FLOAT64, FLOAT16 };\n  struct PackedElementField { string name; unsigned long offset; NumericType type; };\n  struct Vector3 { double x; double y; double z; };\n  struct Quaternion { double x; double y; double z; double w; };\n  struct Pose { Vector3 position; Quaternion orientation; };\n  struct PointCloud { Time timestamp; string frame_id; Pose pose; unsigned long point_stride; sequence<PackedElementField> fields; sequence<octet> data; };\n};"
-        },
-        "x_dim": 16604
+          "Blob": {
+            "idl": "<DynamicObject>\n<RootType>foxglove::PointCloud</RootType>\n</DynamicObject>\nmodule foxglove {\n  struct Time { unsigned long sec; unsigned long nsec; };\n  enum NumericType { UNKNOWN, UINT8, INT8, UINT16, INT16, UINT32, INT32, FLOAT32, FLOAT64, FLOAT16 };\n  struct PackedElementField { string name; unsigned long offset; NumericType type; };\n  struct Vector3 { double x; double y; double z; };\n  struct Quaternion { double x; double y; double z; double w; };\n  struct Pose { Vector3 position; Quaternion orientation; };\n  struct PointCloud { Time timestamp; string frame_id; Pose pose; unsigned long point_stride; sequence<PackedElementField> fields; sequence<octet> data; };\n};",
+            "size": 262400
+          }
+        }
       },
       "mc_support_data": {
         "object_type": "Measurement",
-        "comment": "Points in the cloud as foxglove::PointCloud"
+        "comment": "Point cloud as foxglove::PointCloud, variable length"
       },
       "address": {
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
         "a2l_addr": 4,
-        "a2l_addr_ext": 8
+        "a2l_addr_ext": 5
       }
     },
     {
-      "name": "Parameters",
+      "name": "LidarSimParams",
       "dim_type": {
         "value_type": {
-          "TypeDef": "ParametersT"
+          "TypeDef": "LidarSimParamsT"
         }
       },
       "mc_support_data": {
         "object_type": "Characteristic",
-        "comment": "Point cloud simulation parameters"
+        "comment": "Parameters of the lidar simulation"
       },
       "address": {
         "addr_mode": "A2l",
@@ -502,22 +539,38 @@
       }
     },
     {
-      "name": "points_",
+      "name": "BouncingSimParams",
+      "dim_type": {
+        "value_type": {
+          "TypeDef": "BouncingSimParamsT"
+        }
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "Parameters of the bouncing particle simulation"
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147614720
+      }
+    },
+    {
+      "name": "points",
       "dim_type": {
         "value_type": {
           "TypeDef": "Point"
         },
-        "x_dim": 512
+        "x_dim": 1024
       },
       "mc_support_data": {
         "object_type": "Measurement",
-        "comment": "Points in the cloud"
+        "comment": "Points of the point cloud, fixed size"
       },
       "address": {
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr_ext": 7
+        "a2l_addr_ext": 4
       }
     }
   ]

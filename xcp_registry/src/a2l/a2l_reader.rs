@@ -640,13 +640,10 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
             warn!("BLOB {} skipped, it has no ObjectDescription annotation", name);
             continue;
         };
-        let size = match u16::try_from(blob.size) {
-            Ok(size) if size > 0 => size,
-            _ => {
-                warn!("BLOB {} skipped, size {} out of range 1..65535", name, blob.size);
-                continue;
-            }
-        };
+        if blob.size == 0 {
+            warn!("BLOB {} skipped, size 0", name);
+            continue;
+        }
         let event_id = get_event_id_from_ifdata(&blob.if_data);
         if event_id.is_none() {
             warn!("BLOB {} has no event id", name);
@@ -658,7 +655,7 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
         };
         let address = new_mc_address_from_a2l(registry, blob.start_address, addr_ext, event_id, convert_a2l_address);
         let mc_support_data = McSupportData::new(McObjectType::Measurement).set_comment(blob.long_identifier.clone());
-        let dim_type = McDimType::new(McValueType::new_blob(text), size, 1);
+        let dim_type = McDimType::new(McValueType::new_blob(text, blob.size), 1, 1);
         if let Err(e) = registry.instance_list.add_instance(name, dim_type, mc_support_data, address) {
             warn!("Failed to add BLOB instance: {}", e);
         }

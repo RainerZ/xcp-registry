@@ -42,12 +42,12 @@ impl McDimType {
 
     /// Categorize the value type
     pub fn is_basic_type(&self) -> bool {
-        !matches!(self.value_type, McValueType::Blob(_) | McValueType::TypeDef(_))
+        !matches!(self.value_type, McValueType::Blob { .. } | McValueType::TypeDef(_))
     }
 
     /// Categorize the value type
     pub fn is_blob(&self) -> bool {
-        if let McValueType::Blob(_) = self.value_type {
+        if let McValueType::Blob { .. } = self.value_type {
             return true;
         }
         false
@@ -134,8 +134,13 @@ pub enum McValueType {
     Float32Ieee,
     /// 64 bit IEEE floating point
     Float64Ieee,
-    /// Binary object of variable size, described by an IDL text
-    Blob(McText),
+    /// Binary object of variable size, described by an IDL text, `size` is the maximum size in bytes
+    Blob {
+        /// IDL description of the content
+        idl: McText,
+        /// Maximum size in bytes
+        size: u32,
+    },
     /// Structure, refers to a [`McTypeDef`](crate::McTypeDef) in the registry by its name
     TypeDef(McIdentifier),
 }
@@ -147,10 +152,9 @@ impl McValueType {
         McValueType::TypeDef(name)
     }
 
-    /// Create a `Blob` value type with the IDL description `text`
-    pub fn new_blob<T: Into<McText>>(text: T) -> Self {
-        let text: McText = text.into();
-        McValueType::Blob(text)
+    /// Create a `Blob` value type with the IDL description `idl` and the maximum size `size` in bytes
+    pub fn new_blob<T: Into<McText>>(idl: T, size: u32) -> Self {
+        McValueType::Blob { idl: idl.into(), size }
     }
 
     /// Get minimum value for data type
@@ -200,7 +204,7 @@ impl McValueType {
     }
 
     /// Get the size of the type in bytes, 1 for a `TypeDef`, whose size is not known here
-    /// 1 for a `Blob`, its size in bytes is the x dimension
+    /// The maximum size for a `Blob`
     /// # Panics
     /// For `Unknown`
     pub fn get_size(&self) -> usize {
@@ -209,7 +213,7 @@ impl McValueType {
             McValueType::Uword | McValueType::Sword => 2,
             McValueType::Ulong | McValueType::Slong | McValueType::Float32Ieee => 4,
             McValueType::Ulonglong | McValueType::Slonglong | McValueType::Float64Ieee => 8,
-            McValueType::Blob(_) => 1,
+            McValueType::Blob { size, .. } => *size as usize,
             McValueType::TypeDef(_) => {
                 log::error!("get_size: TypeDef instance size unknown");
                 1
@@ -367,7 +371,10 @@ mod mc_type_tests {
         let t2 = byte.get_type();
         assert_eq!(t2, McValueType::Ubyte);
 
-        let blob = McDimType::new(McValueType::new_blob("idl"), 100, 1);
+        let blob = McDimType::new(McValueType::new_blob("idl", 100), 1, 1);
         assert_eq!(blob.get_size(), 100);
+        assert!(blob.is_scalar());
+        let blob = McDimType::new(McValueType::new_blob("idl", 262400), 1, 1);
+        assert_eq!(blob.get_size(), 262400);
     }
 }

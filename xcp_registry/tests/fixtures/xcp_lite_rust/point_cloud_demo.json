@@ -228,9 +228,11 @@
       "name": "point_cloud",
       "dim_type": {
         "value_type": {
-          "Blob": "<DynamicObject> \n<RootType>Vector::PointCloud</RootType>\n</DynamicObject>\nmodule Vector {\nstruct Point {\nfloat x;\nfloat y;\nfloat z;\n};\n  struct PointCloud {\nsequence<Point> points;\n  };\n};"
-        },
-        "x_dim": 248
+          "Blob": {
+            "idl": "<DynamicObject> \n<RootType>Vector::PointCloud</RootType>\n</DynamicObject>\nmodule Vector {\nstruct Point {\nfloat x;\nfloat y;\nfloat z;\n};\n  struct PointCloud {\nsequence<Point> points;\n  };\n};",
+            "size": 248
+          }
+        }
       },
       "mc_support_data": {
         "object_type": "Measurement",

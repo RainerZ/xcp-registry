@@ -41,7 +41,7 @@ impl McValueType {
             McValueType::Slonglong => "A_INT64",
             McValueType::Float32Ieee => "FLOAT32_IEEE",
             McValueType::Float64Ieee => "FLOAT64_IEEE",
-            McValueType::Blob(_) => "BLOB",
+            McValueType::Blob { .. } => "BLOB",
             McValueType::TypeDef(_) | McValueType::Unknown => return Err(a2l_error(format!("value type {self:?} is not a basic data type"))),
         })
     }
@@ -61,7 +61,7 @@ impl McValueType {
             McValueType::Slonglong => "I64",
             McValueType::Float32Ieee => "F32",
             McValueType::Float64Ieee => "F64",
-            McValueType::Blob(_) => "BLOB",
+            McValueType::Blob { .. } => "BLOB",
             McValueType::TypeDef(_) | McValueType::Unknown => return Err(a2l_error(format!("value type {self:?} has no record layout"))),
         })
     }
@@ -664,10 +664,13 @@ impl McInstance {
         //
         // BLOB used for dynamic objects
         // With CANape specific IDL annotation
-        if let McValueType::Blob(annotation) = &self.dim_type.value_type {
-            let buffer_size = dim_type.get_dim()[0];
-            if !(dim_type.get_dim()[0] > 0 && dim_type.get_dim()[1] == 1) {
-                return Err(a2l_error(format!("blob {name}: must have x_dim > 0 and y_dim == 1")));
+        if let McValueType::Blob {
+            idl: annotation,
+            size: buffer_size,
+        } = &self.dim_type.value_type
+        {
+            if *buffer_size == 0 || !dim_type.is_scalar() {
+                return Err(a2l_error(format!("blob {name}: must have size > 0 and no dimensions")));
             }
 
             // As BLOB string (new representation)
