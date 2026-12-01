@@ -462,7 +462,7 @@ Enable the `a2l_reader` Cargo feature to load or validate A2L files:
 
 ```toml
 [dependencies]
-xcp_registry = { version = "0.1", features = ["a2l_reader"] }
+xcp_registry = { version = "0.2", features = ["a2l_reader"] }
 ```
 
 ### Load an A2L file into a registry

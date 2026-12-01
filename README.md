@@ -19,7 +19,7 @@ An application only needs `xcp_registry`, it re-exports the derive macros:
 
 ```toml
 [dependencies]
-xcp_registry = "0.1"
+xcp_registry = "0.2"
 ```
 
 The feature `a2l_reader` adds loading and checking of A2L files. The documentation with examples is

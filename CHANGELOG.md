@@ -9,6 +9,8 @@ minor version may contain breaking changes.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-01
+
 ### Added
 
 - A2L reader: `BLOB` objects with the CANape annotation `ObjectDescription` (IDL of a variable length object, as
