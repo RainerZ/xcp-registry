@@ -146,14 +146,15 @@
           "name": "array",
           "dim_type": {
             "value_type": "Ubyte",
-            "x_dim": 1,
+            "x_dim": 4,
             "y_dim": 1
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "comment": "Demo array",
             "min": 0.0,
-            "max": 100.0
+            "max": 100.0,
+            "x_axis_ref": "array_axis"
           },
           "offset": 64
         },
@@ -161,7 +162,7 @@
           "name": "array_axis",
           "dim_type": {
             "value_type": "Ubyte",
-            "x_dim": 1,
+            "x_dim": 4,
             "y_dim": 1
           },
           "mc_support_data": {

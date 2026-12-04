@@ -107,14 +107,16 @@
           "name": "map",
           "dim_type": {
             "value_type": "Sbyte",
-            "x_dim": 1,
-            "y_dim": 1
+            "x_dim": 8,
+            "y_dim": 8
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "comment": "Demo map",
             "min": -128.0,
-            "max": 127.0
+            "max": 127.0,
+            "x_axis_conv": "NO_COMPU_METHOD",
+            "y_axis_conv": "NO_COMPU_METHOD"
           },
           "offset": 10
         },
@@ -122,7 +124,7 @@
           "name": "curve",
           "dim_type": {
             "value_type": "Float32Ieee",
-            "x_dim": 1,
+            "x_dim": 8,
             "y_dim": 1
           },
           "mc_support_data": {
@@ -130,7 +132,8 @@
             "unit": "Volt",
             "comment": "Demo curve with fixed axis",
             "min": 0.0,
-            "max": 1000.0
+            "max": 1000.0,
+            "x_axis_conv": "NO_COMPU_METHOD"
           },
           "offset": 76
         }

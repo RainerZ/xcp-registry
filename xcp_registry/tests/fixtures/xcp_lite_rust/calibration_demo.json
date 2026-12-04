@@ -126,7 +126,7 @@
           "name": "lookup_axis",
           "dim_type": {
             "value_type": "Float32Ieee",
-            "x_dim": 1,
+            "x_dim": 16,
             "y_dim": 1
           },
           "mc_support_data": {
@@ -141,14 +141,15 @@
           "name": "lookup_values",
           "dim_type": {
             "value_type": "Float32Ieee",
-            "x_dim": 1,
+            "x_dim": 16,
             "y_dim": 1
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "comment": "LookUpTable values",
             "min": 0.0,
-            "max": 10000.0
+            "max": 10000.0,
+            "x_axis_ref": "cal_demo_2.lookup_table.lookup_axis"
           },
           "offset": 64
         }
@@ -192,7 +193,7 @@
           "name": "shared_axis_16",
           "dim_type": {
             "value_type": "Float32Ieee",
-            "x_dim": 1,
+            "x_dim": 16,
             "y_dim": 1
           },
           "mc_support_data": {
@@ -207,7 +208,7 @@
           "name": "shared_axis_9",
           "dim_type": {
             "value_type": "Float32Ieee",
-            "x_dim": 1,
+            "x_dim": 9,
             "y_dim": 1
           },
           "mc_support_data": {
@@ -222,14 +223,15 @@
           "name": "curve1",
           "dim_type": {
             "value_type": "Float64Ieee",
-            "x_dim": 1,
+            "x_dim": 16,
             "y_dim": 1
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "comment": "Demo curve with shared axis",
             "min": -10.0,
-            "max": 10.0
+            "max": 10.0,
+            "x_axis_ref": "cal_demo_2.params.shared_axis_16"
           },
           "offset": 0
         },
@@ -237,14 +239,15 @@
           "name": "curve2",
           "dim_type": {
             "value_type": "Float64Ieee",
-            "x_dim": 1,
+            "x_dim": 16,
             "y_dim": 1
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "comment": "Demo curve with shared axis",
             "min": -10.0,
-            "max": 10.0
+            "max": 10.0,
+            "x_axis_ref": "cal_demo_2.params.shared_axis_16"
           },
           "offset": 128
         },
@@ -252,14 +255,16 @@
           "name": "map",
           "dim_type": {
             "value_type": "Ubyte",
-            "x_dim": 1,
-            "y_dim": 1
+            "x_dim": 9,
+            "y_dim": 16
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "comment": "Demo map with shared axis",
             "min": 0.0,
-            "max": 100.0
+            "max": 100.0,
+            "x_axis_ref": "cal_demo_2.params.shared_axis_9",
+            "y_axis_ref": "cal_demo_2.params.shared_axis_16"
           },
           "offset": 320
         }

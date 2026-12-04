@@ -285,6 +285,73 @@ mod test {
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
+    // Curves and maps as XCPlite writes them: no MATRIX_DIM, the extents are the axis points of the AXIS_DESCRs (x first, then y).
+    // A shared axis (COM_AXIS) is an AXIS_PTS object of its own, a fixed axis (FIX_AXIS) is described by its conversion, and
+    // flattening resolves the axis reference THIS.<field> of a typedef to the axis of the same instance
+    #[test]
+    fn test_load_a2l_curves_maps_and_axes() {
+        let dir = test_dir("curves_maps_and_axes");
+        let path = dir.join("test.a2l");
+        let fix_axis = "FIX_AXIS NO_INPUT_QUANTITY NO_COMPU_METHOD 3 0 2 FIX_AXIS_PAR_DIST 0 1 3";
+        let com_axis = |name: &str| format!("COM_AXIS NO_INPUT_QUANTITY NO_COMPU_METHOD 4 0.0 0.0 AXIS_PTS_REF {name}");
+        let axis_descr = |axis: &str| format!("/begin AXIS_DESCR {axis} /end AXIS_DESCR");
+        std::fs::write(
+            &path,
+            format!(
+                r#"ASAP2_VERSION 1 71
+/begin PROJECT test ""
+/begin HEADER "" PROJECT_NO XCPLITE__ACSDD /end HEADER
+/begin MODULE test ""
+/begin RECORD_LAYOUT F32 FNC_VALUES 1 FLOAT32_IEEE ROW_DIR DIRECT /end RECORD_LAYOUT
+/begin RECORD_LAYOUT I8 FNC_VALUES 1 SBYTE ROW_DIR DIRECT /end RECORD_LAYOUT
+/begin RECORD_LAYOUT A_F32 AXIS_PTS_X 1 FLOAT32_IEEE INDEX_INCR DIRECT /end RECORD_LAYOUT
+/begin CHARACTERISTIC curve "" CURVE 0x1000 F32 0 NO_COMPU_METHOD 0 100 {} /end CHARACTERISTIC
+/begin AXIS_PTS curve_axis "" 0x1010 NO_INPUT_QUANTITY A_F32 0 NO_COMPU_METHOD 4 0 20 PHYS_UNIT "Nm" /end AXIS_PTS
+/begin CHARACTERISTIC map "" MAP 0x1020 I8 0 NO_COMPU_METHOD -128 127 {} {} /end CHARACTERISTIC
+/begin TYPEDEF_CHARACTERISTIC C_curve "" CURVE F32 0 NO_COMPU_METHOD 0 100 {} /end TYPEDEF_CHARACTERISTIC
+/begin TYPEDEF_AXIS A_axis "" NO_INPUT_QUANTITY A_F32 0 NO_COMPU_METHOD 4 0 20 /end TYPEDEF_AXIS
+/begin TYPEDEF_STRUCTURE params_t "" 0x20
+  /begin STRUCTURE_COMPONENT curve C_curve 0x0 /end STRUCTURE_COMPONENT
+  /begin STRUCTURE_COMPONENT axis A_axis 0x10 /end STRUCTURE_COMPONENT
+/end TYPEDEF_STRUCTURE
+/begin INSTANCE params "" params_t 0x2000 /end INSTANCE
+/end MODULE
+/end PROJECT
+"#,
+                axis_descr(&com_axis("curve_axis")),
+                axis_descr(fix_axis),
+                axis_descr(&com_axis("curve_axis")),
+                axis_descr(&com_axis("THIS.axis")),
+            ),
+        )
+        .unwrap();
+        let mut reg = Registry::new();
+        reg.load_a2l(&path, true, true, true, true).unwrap();
+        let get = |name: &str| {
+            reg.instance_list
+                .get_instance(name, McObjectType::Unspecified, None)
+                .unwrap_or_else(|| panic!("{name} not loaded"))
+        };
+
+        let curve = get("curve");
+        assert_eq!((curve.x_dim(), curve.y_dim(), curve.x_axis_ref().map(|r| r.as_str())), (4, 1, Some("curve_axis")));
+        let axis = get("curve_axis");
+        assert!(axis.is_axis());
+        assert_eq!((axis.x_dim(), axis.y_dim(), axis.unit(), axis.get_max()), (4, 1, "Nm", Some(20.0)));
+
+        let map = get("map");
+        assert_eq!((map.x_dim(), map.y_dim()), (3, 4));
+        assert_eq!(map.x_axis_conv().map(|c| c.as_str()), Some("NO_COMPU_METHOD"));
+        assert_eq!(map.y_axis_ref().map(|r| r.as_str()), Some("curve_axis"));
+
+        let typedef_curve = get("params.curve");
+        assert_eq!((typedef_curve.x_dim(), typedef_curve.x_axis_ref().map(|r| r.as_str())), (4, Some("params.axis")));
+        let typedef_axis = get("params.axis");
+        assert!(typedef_axis.is_axis());
+        assert_eq!(typedef_axis.x_dim(), 4);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
     // An include of a missing .aml file is an error
     // a2lfile also resolves includes relative to the current working directory, which contains XCP_104.aml when running the tests,
     // so the include is renamed to a file which does not exist

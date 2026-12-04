@@ -9,6 +9,27 @@ minor version may contain breaking changes.
 
 ## [Unreleased]
 
+### Added
+
+- A2L reader: `AXIS_PTS` objects are loaded as instances of object type `McObjectType::Axis`, with the number of axis
+  points as x dimension, their conversion, limits, unit and event. A `TYPEDEF_AXIS` has its number of axis points as x
+  dimension.
+
+### Fixed
+
+- A2L reader: a `CURVE` or `MAP` without `MATRIX_DIM` (as XCPlite and xcp-lite write them, plain or as
+  `TYPEDEF_CHARACTERISTIC`) has the number of points of its axes as dimensions, x from the first `AXIS_DESCR`, y from the
+  second; it was loaded with dimensions 1 x 1. Its axes are loaded as the A2L writer writes them: a `COM_AXIS` as
+  `x_axis_ref` / `y_axis_ref`, a `FIX_AXIS` as `x_axis_conv` / `y_axis_conv` (its conversion over the points 0..n-1, a fixed
+  axis with other points is read so with a warning), the input quantity as `x_axis_input_quantity` /
+  `y_axis_input_quantity`. The y axis reference of a map whose x axis is fixed is no longer lost. Other axis types
+  (`STD_AXIS`, `RES_AXIS`, `CURVE_AXIS`) set the dimensions only, with a warning.
+- `flatten_typedefs`: an axis reference `THIS.<field>` of a typedef field names the field of the same struct, the
+  flattened instance refers to `<instance>.<field>`.
+- A2L writer: an axis is written as a characteristic is. An axis with an event (a global `AXIS_PTS` loaded from an XCPlite
+  A2L file) is not written, as a characteristic with an event is not; an axis in a calibration segment whose address is not
+  segment relative is written. Both were refused with the error "must be a calibration object in a calibration segment".
+
 ## [0.2.0] - 2026-12-01
 
 ### Added

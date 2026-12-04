@@ -206,7 +206,7 @@
           "name": "curve1",
           "dim_type": {
             "value_type": "Sword",
-            "x_dim": 1,
+            "x_dim": 8,
             "y_dim": 1
           },
           "mc_support_data": {
@@ -214,7 +214,8 @@
             "unit": "unit",
             "comment": "Parameter typedef field",
             "min": -20.0,
-            "max": 20.0
+            "max": 20.0,
+            "x_axis_conv": "NO_COMPU_METHOD"
           },
           "offset": 48
         },
@@ -222,7 +223,7 @@
           "name": "curve2",
           "dim_type": {
             "value_type": "Float64Ieee",
-            "x_dim": 1,
+            "x_dim": 8,
             "y_dim": 1
           },
           "mc_support_data": {
@@ -230,7 +231,8 @@
             "unit": "unit",
             "comment": "Parameter typedef field",
             "min": 0.0,
-            "max": 1000.0
+            "max": 1000.0,
+            "x_axis_ref": "THIS.curve2_axis"
           },
           "offset": 80
         },
@@ -238,7 +240,7 @@
           "name": "curve2_axis",
           "dim_type": {
             "value_type": "Float32Ieee",
-            "x_dim": 1,
+            "x_dim": 8,
             "y_dim": 1
           },
           "mc_support_data": {
@@ -254,14 +256,16 @@
           "name": "map1",
           "dim_type": {
             "value_type": "Sbyte",
-            "x_dim": 1,
-            "y_dim": 1
+            "x_dim": 8,
+            "y_dim": 8
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "comment": "Parameter typedef field",
             "min": -128.0,
-            "max": 127.0
+            "max": 127.0,
+            "x_axis_conv": "NO_COMPU_METHOD",
+            "y_axis_conv": "NO_COMPU_METHOD"
           },
           "offset": 176
         },
@@ -269,14 +273,16 @@
           "name": "map2",
           "dim_type": {
             "value_type": "Slong",
-            "x_dim": 1,
-            "y_dim": 1
+            "x_dim": 8,
+            "y_dim": 4
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "comment": "Parameter typedef field",
             "min": -128.0,
-            "max": 127.0
+            "max": 127.0,
+            "x_axis_ref": "THIS.map2_x_axis",
+            "y_axis_ref": "THIS.map2_y_axis"
           },
           "offset": 240
         },
@@ -284,7 +290,7 @@
           "name": "map2_x_axis",
           "dim_type": {
             "value_type": "Sword",
-            "x_dim": 1,
+            "x_dim": 8,
             "y_dim": 1
           },
           "mc_support_data": {
@@ -300,7 +306,7 @@
           "name": "map2_y_axis",
           "dim_type": {
             "value_type": "Uword",
-            "x_dim": 1,
+            "x_dim": 4,
             "y_dim": 1
           },
           "mc_support_data": {
@@ -316,14 +322,16 @@
           "name": "map3",
           "dim_type": {
             "value_type": "Ulonglong",
-            "x_dim": 1,
-            "y_dim": 1
+            "x_dim": 8,
+            "y_dim": 4
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "comment": "Parameter typedef field",
             "min": -128.0,
-            "max": 127.0
+            "max": 127.0,
+            "x_axis_ref": "THIS.map3_x_axis",
+            "y_axis_conv": "NO_COMPU_METHOD"
           },
           "offset": 392
         },
@@ -331,7 +339,7 @@
           "name": "map3_x_axis",
           "dim_type": {
             "value_type": "Slonglong",
-            "x_dim": 1,
+            "x_dim": 8,
             "y_dim": 1
           },
           "mc_support_data": {
@@ -644,14 +652,16 @@
     {
       "name": "static_curve1",
       "dim_type": {
-        "value_type": "Sword"
+        "value_type": "Sword",
+        "x_dim": 8
       },
       "mc_support_data": {
         "object_type": "Characteristic",
         "unit": "unit",
         "comment": "Global memory parameter field",
         "min": -20.0,
-        "max": 20.0
+        "max": 20.0,
+        "x_axis_conv": "NO_COMPU_METHOD"
       },
       "address": {
         "event_id": 0,
@@ -664,7 +674,8 @@
     {
       "name": "static_curve2",
       "dim_type": {
-        "value_type": "Float64Ieee"
+        "value_type": "Float64Ieee",
+        "x_dim": 8
       },
       "mc_support_data": {
         "object_type": "Characteristic",
@@ -685,13 +696,17 @@
     {
       "name": "static_map1",
       "dim_type": {
-        "value_type": "Sbyte"
+        "value_type": "Sbyte",
+        "x_dim": 8,
+        "y_dim": 8
       },
       "mc_support_data": {
         "object_type": "Characteristic",
         "comment": "Global memory parameter",
         "min": -128.0,
-        "max": 127.0
+        "max": 127.0,
+        "x_axis_conv": "NO_COMPU_METHOD",
+        "y_axis_conv": "NO_COMPU_METHOD"
       },
       "address": {
         "event_id": 0,
@@ -704,7 +719,9 @@
     {
       "name": "static_map2",
       "dim_type": {
-        "value_type": "Slong"
+        "value_type": "Slong",
+        "x_dim": 8,
+        "y_dim": 4
       },
       "mc_support_data": {
         "object_type": "Characteristic",
@@ -725,14 +742,17 @@
     {
       "name": "static_map3",
       "dim_type": {
-        "value_type": "Ulonglong"
+        "value_type": "Ulonglong",
+        "x_dim": 8,
+        "y_dim": 4
       },
       "mc_support_data": {
         "object_type": "Characteristic",
         "comment": "Global memory parameter",
         "min": -128.0,
         "max": 127.0,
-        "x_axis_ref": "static_map3_x_axis"
+        "x_axis_ref": "static_map3_x_axis",
+        "y_axis_conv": "NO_COMPU_METHOD"
       },
       "address": {
         "event_id": 0,
@@ -945,14 +965,16 @@
     {
       "name": "static_params.curve1",
       "dim_type": {
-        "value_type": "Sword"
+        "value_type": "Sword",
+        "x_dim": 8
       },
       "mc_support_data": {
         "object_type": "Characteristic",
         "unit": "unit",
         "comment": "Global memory parameter struct field",
         "min": -20.0,
-        "max": 20.0
+        "max": 20.0,
+        "x_axis_conv": "NO_COMPU_METHOD"
       },
       "address": {
         "event_id": 0,
@@ -965,7 +987,8 @@
     {
       "name": "static_params.curve2",
       "dim_type": {
-        "value_type": "Float64Ieee"
+        "value_type": "Float64Ieee",
+        "x_dim": 8
       },
       "mc_support_data": {
         "object_type": "Characteristic",
@@ -986,13 +1009,17 @@
     {
       "name": "static_params.map1",
       "dim_type": {
-        "value_type": "Sbyte"
+        "value_type": "Sbyte",
+        "x_dim": 8,
+        "y_dim": 8
       },
       "mc_support_data": {
         "object_type": "Characteristic",
         "comment": "Global memory parameter struct field",
         "min": -128.0,
-        "max": 127.0
+        "max": 127.0,
+        "x_axis_conv": "NO_COMPU_METHOD",
+        "y_axis_conv": "NO_COMPU_METHOD"
       },
       "address": {
         "event_id": 0,
@@ -1005,7 +1032,9 @@
     {
       "name": "static_params.map2",
       "dim_type": {
-        "value_type": "Slong"
+        "value_type": "Slong",
+        "x_dim": 8,
+        "y_dim": 4
       },
       "mc_support_data": {
         "object_type": "Characteristic",
@@ -1026,14 +1055,17 @@
     {
       "name": "static_params.map3",
       "dim_type": {
-        "value_type": "Ulonglong"
+        "value_type": "Ulonglong",
+        "x_dim": 8,
+        "y_dim": 4
       },
       "mc_support_data": {
         "object_type": "Characteristic",
         "comment": "Global memory parameter struct field",
         "min": -128.0,
         "max": 127.0,
-        "x_axis_ref": "static_params.map3_x_axis"
+        "x_axis_ref": "static_params.map3_x_axis",
+        "y_axis_conv": "NO_COMPU_METHOD"
       },
       "address": {
         "event_id": 0,
@@ -1216,14 +1248,16 @@
     {
       "name": "params.curve1",
       "dim_type": {
-        "value_type": "Sword"
+        "value_type": "Sword",
+        "x_dim": 8
       },
       "mc_support_data": {
         "object_type": "Characteristic",
         "unit": "unit",
         "comment": "Parameter in calibration segment",
         "min": -20.0,
-        "max": 20.0
+        "max": 20.0,
+        "x_axis_conv": "NO_COMPU_METHOD"
       },
       "address": {
         "addr_mode": "A2l",
@@ -1233,14 +1267,18 @@
     {
       "name": "params.map1",
       "dim_type": {
-        "value_type": "Sbyte"
+        "value_type": "Sbyte",
+        "x_dim": 8,
+        "y_dim": 8
       },
       "mc_support_data": {
         "object_type": "Characteristic",
         "unit": "unit",
         "comment": "Parameter in calibration segment",
         "min": -128.0,
-        "max": 127.0
+        "max": 127.0,
+        "x_axis_conv": "NO_COMPU_METHOD",
+        "y_axis_conv": "NO_COMPU_METHOD"
       },
       "address": {
         "addr_mode": "A2l",
@@ -1250,7 +1288,8 @@
     {
       "name": "params.curve2",
       "dim_type": {
-        "value_type": "Float64Ieee"
+        "value_type": "Float64Ieee",
+        "x_dim": 8
       },
       "mc_support_data": {
         "object_type": "Characteristic",
@@ -1268,7 +1307,9 @@
     {
       "name": "params.map2",
       "dim_type": {
-        "value_type": "Slong"
+        "value_type": "Slong",
+        "x_dim": 8,
+        "y_dim": 4
       },
       "mc_support_data": {
         "object_type": "Characteristic",
@@ -1286,14 +1327,17 @@
     {
       "name": "params.map3",
       "dim_type": {
-        "value_type": "Ulonglong"
+        "value_type": "Ulonglong",
+        "x_dim": 8,
+        "y_dim": 4
       },
       "mc_support_data": {
         "object_type": "Characteristic",
         "comment": "Comment",
         "min": -128.0,
         "max": 127.0,
-        "x_axis_ref": "params.map3_x_axis"
+        "x_axis_ref": "params.map3_x_axis",
+        "y_axis_conv": "NO_COMPU_METHOD"
       },
       "address": {
         "addr_mode": "A2l",
@@ -1778,6 +1822,246 @@
         "addr_mode": "A2lEvent",
         "a2l_addr": 4294955936,
         "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "static_curve2_axis",
+      "dim_type": {
+        "value_type": "Float32Ieee",
+        "x_dim": 8
+      },
+      "mc_support_data": {
+        "object_type": "Axis",
+        "unit": "unit",
+        "comment": "Global memory parameter",
+        "min": 0.0,
+        "max": 20.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 64208,
+        "a2l_addr_ext": 2
+      }
+    },
+    {
+      "name": "static_map2_x_axis",
+      "dim_type": {
+        "value_type": "Sword",
+        "x_dim": 8
+      },
+      "mc_support_data": {
+        "object_type": "Axis",
+        "unit": "unit",
+        "comment": "Global memory parameter",
+        "min": 0.0,
+        "max": 1000.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 64432,
+        "a2l_addr_ext": 2
+      }
+    },
+    {
+      "name": "static_map2_y_axis",
+      "dim_type": {
+        "value_type": "Uword",
+        "x_dim": 4
+      },
+      "mc_support_data": {
+        "object_type": "Axis",
+        "unit": "unit",
+        "comment": "Global memory parameter",
+        "min": 0.0,
+        "max": 500.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 64448,
+        "a2l_addr_ext": 2
+      }
+    },
+    {
+      "name": "static_map3_x_axis",
+      "dim_type": {
+        "value_type": "Slonglong",
+        "x_dim": 8
+      },
+      "mc_support_data": {
+        "object_type": "Axis",
+        "unit": "unit",
+        "comment": "Global memory parameter",
+        "min": 0.0,
+        "max": 1000.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 64584,
+        "a2l_addr_ext": 2
+      }
+    },
+    {
+      "name": "static_params.curve2_axis",
+      "dim_type": {
+        "value_type": "Float32Ieee",
+        "x_dim": 8
+      },
+      "mc_support_data": {
+        "object_type": "Axis",
+        "unit": "unit",
+        "comment": "Global memory parameter struct field",
+        "min": 0.0,
+        "max": 20.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 64840,
+        "a2l_addr_ext": 2
+      }
+    },
+    {
+      "name": "static_params.map2_x_axis",
+      "dim_type": {
+        "value_type": "Sword",
+        "x_dim": 8
+      },
+      "mc_support_data": {
+        "object_type": "Axis",
+        "unit": "unit",
+        "comment": "Global memory parameter struct field",
+        "min": 0.0,
+        "max": 1000.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 65064,
+        "a2l_addr_ext": 2
+      }
+    },
+    {
+      "name": "static_params.map2_y_axis",
+      "dim_type": {
+        "value_type": "Uword",
+        "x_dim": 4
+      },
+      "mc_support_data": {
+        "object_type": "Axis",
+        "unit": "unit",
+        "comment": "Global memory parameter struct field",
+        "min": 0.0,
+        "max": 500.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 65080,
+        "a2l_addr_ext": 2
+      }
+    },
+    {
+      "name": "static_params.map3_x_axis",
+      "dim_type": {
+        "value_type": "Slonglong",
+        "x_dim": 8
+      },
+      "mc_support_data": {
+        "object_type": "Axis",
+        "unit": "unit",
+        "comment": "Global memory parameter struct field",
+        "min": 0.0,
+        "max": 1000.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 65216,
+        "a2l_addr_ext": 2
+      }
+    },
+    {
+      "name": "params.curve2_axis",
+      "dim_type": {
+        "value_type": "Float32Ieee",
+        "x_dim": 8
+      },
+      "mc_support_data": {
+        "object_type": "Axis",
+        "unit": "unit",
+        "comment": "Comment",
+        "min": 0.0,
+        "max": 20.0
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147614864
+      }
+    },
+    {
+      "name": "params.map2_x_axis",
+      "dim_type": {
+        "value_type": "Sword",
+        "x_dim": 8
+      },
+      "mc_support_data": {
+        "object_type": "Axis",
+        "unit": "unit",
+        "comment": "Comment",
+        "min": 0.0,
+        "max": 1000.0
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147615088
+      }
+    },
+    {
+      "name": "params.map2_y_axis",
+      "dim_type": {
+        "value_type": "Uword",
+        "x_dim": 4
+      },
+      "mc_support_data": {
+        "object_type": "Axis",
+        "unit": "unit",
+        "comment": "Comment",
+        "min": 0.0,
+        "max": 500.0
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147615104
+      }
+    },
+    {
+      "name": "params.map3_x_axis",
+      "dim_type": {
+        "value_type": "Slonglong",
+        "x_dim": 8
+      },
+      "mc_support_data": {
+        "object_type": "Axis",
+        "unit": "unit",
+        "comment": "Comment",
+        "min": 0.0,
+        "max": 1000.0
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147615240
       }
     },
     {

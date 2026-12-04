@@ -1220,8 +1220,11 @@ ASAP2_VERSION 1 71
         for a in self.registry.instance_list.into_iter() {
             // If axis
             if a.is_axis() {
-                if !a.address.is_segment_relative() || a.is_measurement_object() {
-                    return Err(a2l_error(format!("axis {}: must be a calibration object in a calibration segment", a.name)));
+                // Written as a characteristic is, see below: an axis with an event (a global AXIS_PTS of XCPlite, loaded from its A2L
+                // file) is not written, and the address of one in a calibration segment need not be segment relative (an A2L file
+                // loaded without XCPlite's segment addressing)
+                if a.address.get_event_id().is_some() {
+                    continue;
                 }
                 a.write_axis(self)?;
             }

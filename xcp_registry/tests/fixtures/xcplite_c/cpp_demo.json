@@ -120,14 +120,15 @@
           "name": "values",
           "dim_type": {
             "value_type": "Float32Ieee",
-            "x_dim": 1,
+            "x_dim": 11,
             "y_dim": 1
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "comment": "Lookup table",
             "min": -1.0,
-            "max": 1.0
+            "max": 1.0,
+            "x_axis_conv": "NO_COMPU_METHOD"
           },
           "offset": 0
         }

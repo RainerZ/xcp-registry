@@ -300,13 +300,15 @@
     {
       "name": "cycle_time_histogram.histogram",
       "dim_type": {
-        "value_type": "Ulong"
+        "value_type": "Ulong",
+        "x_dim": 50
       },
       "mc_support_data": {
         "object_type": "Characteristic",
         "comment": "Cycle time histogram",
         "min": 0.0,
-        "max": 4294967295.0
+        "max": 4294967295.0,
+        "x_axis_conv": "cycle_time_histogram.step_us"
       },
       "address": {
         "event_id": 1,

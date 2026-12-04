@@ -293,6 +293,90 @@ fn get_matrix_dim(matrix_dim: Option<&a2lfile::MatrixDim>) -> (u16, u16) {
     }
 }
 
+// The axes of a CURVE or a MAP, from its AXIS_DESCR list: the first describes the x axis, the second the y axis
+// The registry describes an axis as the A2L writer writes it: a shared axis (COM_AXIS) by the name of its AXIS_PTS object, a
+// fixed axis (FIX_AXIS) by its conversion, applied to the axis points 0..n-1
+#[derive(Debug, Default)]
+struct AxisInfo {
+    /// Number of axis points (MAX_AXIS_POINTS) of the x and the y axis, 1 for an axis which does not exist
+    dim: (u16, u16),
+    /// AXIS_PTS_REF of a COM_AXIS
+    refs: [Option<String>; 2],
+    /// Conversion of a FIX_AXIS
+    convs: [Option<String>; 2],
+    /// INPUT_QUANTITY, None for NO_INPUT_QUANTITY
+    input_quantities: [Option<String>; 2],
+}
+
+fn get_axis_info(name: &str, axis_descr: &[a2lfile::AxisDescr]) -> AxisInfo {
+    let mut info = AxisInfo {
+        dim: (1, 1),
+        ..Default::default()
+    };
+    for (i, axis) in axis_descr.iter().enumerate() {
+        if i >= 2 {
+            warn!("{}: AXIS_DESCR {} ignored, at most 2 axes are supported", name, i + 1);
+            break;
+        }
+        if i == 0 {
+            info.dim.0 = axis.max_axis_points;
+        } else {
+            info.dim.1 = axis.max_axis_points;
+        }
+        if axis.input_quantity != "NO_INPUT_QUANTITY" {
+            info.input_quantities[i] = Some(axis.input_quantity.clone());
+        }
+        match axis.attribute {
+            a2lfile::AxisDescrAttribute::ComAxis => match axis.axis_pts_ref.as_ref() {
+                Some(r) => info.refs[i] = Some(r.axis_points.clone()),
+                None => warn!("{}: COM_AXIS without AXIS_PTS_REF, its axis points are not described", name),
+            },
+            a2lfile::AxisDescrAttribute::FixAxis => {
+                // The registry has the points 0..n-1 only: FIX_AXIS_PAR_DIST 0 1 n, as XCPlite and xcp-lite write a fixed axis
+                let indices = match (&axis.fix_axis_par_dist, &axis.fix_axis_par, &axis.fix_axis_par_list) {
+                    (Some(d), None, None) => d.offset == 0.0 && d.distance == 1.0,
+                    (None, Some(p), None) => p.offset == 0.0 && p.shift == 0.0,
+                    _ => false,
+                };
+                if !indices {
+                    warn!(
+                        "{}: the points of its fixed axis are read as 0..{}, the registry has no other fixed axis",
+                        name,
+                        axis.max_axis_points.saturating_sub(1)
+                    );
+                }
+                info.convs[i] = Some(axis.conversion.clone());
+            }
+            other => warn!("{}: axis type {:?} is not supported, its axis points are not described", name, other),
+        }
+    }
+    info
+}
+
+// The dimensions of a CHARACTERISTIC or TYPEDEF_CHARACTERISTIC: MATRIX_DIM if it has one, else, for a CURVE or MAP, the number of
+// points of its axes
+fn get_characteristic_dim(characteristic_type: a2lfile::CharacteristicType, matrix_dim: Option<&a2lfile::MatrixDim>, axes: &AxisInfo) -> (u16, u16) {
+    match (characteristic_type, matrix_dim) {
+        (a2lfile::CharacteristicType::Curve, None) => (axes.dim.0, 1),
+        (a2lfile::CharacteristicType::Map, None) => axes.dim,
+        (_, matrix_dim) => get_matrix_dim(matrix_dim),
+    }
+}
+
+// Set the axes of a CURVE or MAP
+fn set_axes(mc_support_data: McSupportData, axes: &AxisInfo) -> McSupportData {
+    let [x_ref, y_ref] = axes.refs.clone();
+    let [x_conv, y_conv] = axes.convs.clone();
+    let [x_input, y_input] = axes.input_quantities.clone();
+    mc_support_data
+        .set_x_axis_ref(x_ref)
+        .set_y_axis_ref(y_ref)
+        .set_x_axis_conv(x_conv)
+        .set_y_axis_conv(y_conv)
+        .set_x_axis_input_quantity(x_input)
+        .set_y_axis_input_quantity(y_input)
+}
+
 // Update any TYPEDEF_COMPONENT with a TYPEDEF_MEASUREMENT, TYPEDEF_CHARACTERISTIC or TYPEDEF_AXIS
 // This will result in a leaf node in the registry typedef structure
 #[allow(clippy::too_many_arguments)]
@@ -301,7 +385,8 @@ fn update_typedef_field(
     typedef_name: &str,
     object_type: McObjectType,
     value_type: McValueType,
-    matrix_dim: Option<&a2lfile::MatrixDim>,
+    dim: (u16, u16),
+    axes: Option<&AxisInfo>,
     comment: &String,
     min: f64,
     max: f64,
@@ -314,16 +399,18 @@ fn update_typedef_field(
             if let McValueType::TypeDef(type_name) = field.dim_type.value_type {
                 if type_name == typedef_name {
                     field.dim_type.value_type = value_type;
-                    let dim = get_matrix_dim(matrix_dim);
                     field.dim_type.x_dim = Some(dim.0);
                     field.dim_type.y_dim = Some(dim.1);
-                    let mc_support_data = McSupportData::new(object_type)
+                    let mut mc_support_data = McSupportData::new(object_type)
                         .set_comment(comment)
                         .set_min(Some(min))
                         .set_max(Some(max))
                         .set_factor(factor)
                         .set_offset(offset)
                         .set_unit(unit);
+                    if let Some(axes) = axes {
+                        mc_support_data = set_axes(mc_support_data, axes);
+                    }
                     field.mc_support_data = mc_support_data;
                     log::debug!("Update typedef component {} with type {}", field.name, typedef_name);
                 }
@@ -473,7 +560,8 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
         let value_type = get_value_type_from_record_layout(&characteristic.deposit);
         let conversion = &characteristic.conversion;
         let (factor, offset, enum_unit) = get_conversion(conversion, module);
-        let (x_dim, y_dim) = get_matrix_dim(characteristic.matrix_dim.as_ref());
+        let axes = get_axis_info(&name, &characteristic.axis_descr);
+        let (x_dim, y_dim) = get_characteristic_dim(characteristic.characteristic_type, characteristic.matrix_dim.as_ref(), &axes);
         let object_type: McObjectType = McObjectType::Characteristic;
         match characteristic.characteristic_type {
             a2lfile::CharacteristicType::Cuboid | a2lfile::CharacteristicType::Cube4 | a2lfile::CharacteristicType::Cube5 => {
@@ -496,19 +584,8 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
             mc_support_data = mc_support_data.set_unit(u.unit.clone());
         }
 
-        // Axis refs
-        if !characteristic.axis_descr.is_empty() {
-            if let Some(r) = characteristic.axis_descr[0].axis_pts_ref.as_ref() {
-                let s = r.axis_points.clone();
-                mc_support_data = mc_support_data.set_x_axis_ref(Some(s));
-                if characteristic.axis_descr.len() > 1 {
-                    if let Some(r) = characteristic.axis_descr[1].axis_pts_ref.as_ref() {
-                        let s = r.axis_points.clone();
-                        mc_support_data = mc_support_data.set_y_axis_ref(Some(s));
-                    }
-                }
-            }
-        }
+        // Axes of a CURVE or MAP
+        mc_support_data = set_axes(mc_support_data, &axes);
 
         // Dimension and type
         let dim_type = McDimType::new(value_type, x_dim, y_dim);
@@ -663,8 +740,38 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
 
     //----------------------------------------------------------------------------------------------------------------
     // Axis
+    // AXIS_PTS objects: the axis points of a shared axis (COM_AXIS) of curves and maps, a calibration object of its own
 
-    // @@@@@ TODO Implement axis
+    for axis_pts in &module.axis_pts {
+        let name = axis_pts.get_name().to_string();
+        let value_type = get_value_type_from_record_layout(&axis_pts.deposit_record);
+        let (factor, offset, enum_unit) = get_conversion(&axis_pts.conversion, module);
+        let mut mc_support_data = McSupportData::new(McObjectType::Axis)
+            .set_comment(axis_pts.long_identifier.clone())
+            .set_min(Some(axis_pts.lower_limit))
+            .set_max(Some(axis_pts.upper_limit))
+            .set_factor(factor)
+            .set_offset(offset);
+        if let Some(u) = enum_unit {
+            mc_support_data = mc_support_data.set_unit(u);
+        } else if let Some(u) = axis_pts.phys_unit.as_ref() {
+            mc_support_data = mc_support_data.set_unit(u.unit.clone());
+        }
+        if axis_pts.input_quantity != "NO_INPUT_QUANTITY" {
+            mc_support_data = mc_support_data.set_x_axis_input_quantity(Some(axis_pts.input_quantity.clone()));
+        }
+        let dim_type = McDimType::new(value_type, axis_pts.max_axis_points, 1);
+        let event_id = get_event_id_from_ifdata(&axis_pts.if_data);
+        let addr_ext = axis_pts.ecu_address_extension.as_ref().map(|a| a.extension).unwrap_or(0);
+        let Ok(addr_ext) = u8::try_from(addr_ext) else {
+            warn!("Axis {} skipped, address extension {} out of range", name, addr_ext);
+            continue;
+        };
+        let address = new_mc_address_from_a2l(registry, axis_pts.address, addr_ext, event_id, convert_a2l_address);
+        if let Err(e) = registry.instance_list.add_instance(name, dim_type, mc_support_data, address) {
+            warn!("Failed to add axis instance: {}", e);
+        }
+    } // for axis_pts
 
     //----------------------------------------------------------------------------------------------------------------
     // Typedefs
@@ -720,7 +827,8 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
             name,
             McObjectType::Measurement,
             value_type,
-            typedef.matrix_dim.as_ref(),
+            get_matrix_dim(typedef.matrix_dim.as_ref()),
+            None,
             comment,
             min,
             max,
@@ -739,13 +847,15 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
         let max = typedef.upper_limit;
         let unit = enum_unit.as_ref().or(typedef.phys_unit.as_ref().map(|u| &u.unit));
         let value_type = get_value_type_from_record_layout(record_layout);
-        let _sub_type = typedef.characteristic_type; // ValBlk, Value, Ascii, Curve, Cuboid, Cube4, Cube5
+        let axes = get_axis_info(name, &typedef.axis_descr);
+        let dim = get_characteristic_dim(typedef.characteristic_type, typedef.matrix_dim.as_ref(), &axes);
         update_typedef_field(
             registry,
             name,
             McObjectType::Characteristic,
             value_type,
-            typedef.matrix_dim.as_ref(),
+            dim,
+            Some(&axes),
             comment,
             min,
             max,
@@ -764,7 +874,8 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
         let max = typedef.upper_limit;
         let unit = enum_unit.as_ref().or(typedef.phys_unit.as_ref().map(|u| &u.unit));
         let value_type = get_value_type_from_record_layout(record_layout);
-        update_typedef_field(registry, name, McObjectType::Axis, value_type, None, comment, min, max, unit, factor, offset);
+        let dim = (typedef.max_axis_points, 1);
+        update_typedef_field(registry, name, McObjectType::Axis, value_type, dim, None, comment, min, max, unit, factor, offset);
     }
 
     //----------------------------------------------------------------------------------------------------------------

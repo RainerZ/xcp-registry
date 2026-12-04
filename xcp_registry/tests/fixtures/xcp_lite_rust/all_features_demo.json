@@ -865,7 +865,7 @@
           "name": "curve_axis",
           "dim_type": {
             "value_type": "Float32Ieee",
-            "x_dim": 1,
+            "x_dim": 16,
             "y_dim": 1
           },
           "mc_support_data": {
@@ -880,14 +880,15 @@
           "name": "curve1",
           "dim_type": {
             "value_type": "Float64Ieee",
-            "x_dim": 1,
+            "x_dim": 16,
             "y_dim": 1
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "comment": "Demo curve",
             "min": -100.0,
-            "max": 100.0
+            "max": 100.0,
+            "x_axis_ref": "calseg2.curve_axis"
           },
           "offset": 128
         },
@@ -895,14 +896,15 @@
           "name": "curve2",
           "dim_type": {
             "value_type": "Float64Ieee",
-            "x_dim": 1,
+            "x_dim": 16,
             "y_dim": 1
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "comment": "Demo curve",
             "min": -100.0,
-            "max": 100.0
+            "max": 100.0,
+            "x_axis_ref": "calseg2.curve_axis"
           },
           "offset": 256
         },
@@ -910,7 +912,7 @@
           "name": "map_x_axis",
           "dim_type": {
             "value_type": "Uword",
-            "x_dim": 1,
+            "x_dim": 9,
             "y_dim": 1
           },
           "mc_support_data": {
@@ -925,15 +927,17 @@
           "name": "map",
           "dim_type": {
             "value_type": "Ubyte",
-            "x_dim": 1,
-            "y_dim": 1
+            "x_dim": 9,
+            "y_dim": 8
           },
           "mc_support_data": {
             "object_type": "Characteristic",
             "unit": "ms",
             "comment": "Demo map",
             "min": 0.0,
-            "max": 100.0
+            "max": 100.0,
+            "x_axis_ref": "calseg2.map_x_axis",
+            "y_axis_conv": "NO_COMPU_METHOD"
           },
           "offset": 464
         }

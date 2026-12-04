@@ -399,9 +399,24 @@ fn collect_flattened_instances(
         } else {
             let mut address = *root_instance_address;
             address.add_addr_offset(root_address_offset + field.offset as i32);
-            let _ = new_instances.add_instance(mangled_name, field.dim_type.clone(), field.mc_support_data.clone(), address);
+            let _ = new_instances.add_instance(mangled_name, field.dim_type.clone(), resolve_this(&field.mc_support_data, &name), address);
         }
     }
+}
+
+// The support data of a flattened field of the struct `name`: an axis reference THIS.<field> names a field of the same struct,
+// which becomes the instance `name.<field>`
+fn resolve_this(mc_support_data: &McSupportData, name: &str) -> McSupportData {
+    let resolve = |axis_ref: Option<McIdentifier>| {
+        axis_ref.map(|axis_ref| match axis_ref.as_str().strip_prefix("THIS.") {
+            Some(field) => McIdentifier::from(format!("{}.{}", name, field)),
+            None => axis_ref,
+        })
+    };
+    let mut mc_support_data = mc_support_data.clone();
+    mc_support_data.x_axis_ref = resolve(mc_support_data.x_axis_ref);
+    mc_support_data.y_axis_ref = resolve(mc_support_data.y_axis_ref);
+    mc_support_data
 }
 
 // Collect all instance leafs and create new instances with mangled names
