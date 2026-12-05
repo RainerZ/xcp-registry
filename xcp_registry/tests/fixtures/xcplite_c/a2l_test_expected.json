@@ -1435,6 +1435,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "0 \"SINE\" 1 \"SQUARE\" 2 \"TRIANGLE\" 3 \"SAWTOOTH\" 4 \"ARBITRARY\"",
         "comment": "Enumeration type value uint8_t",
         "min": 0.0,
@@ -1455,6 +1456,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "factor": 2.0,
         "offset": -50.0,
         "comment": "uint16_t value with linear conversion",
@@ -1476,6 +1478,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "unit",
         "comment": "uint32_t",
         "min": 0.0,
@@ -1496,6 +1499,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "unit",
         "comment": "uint64_t",
         "min": 0.0,
@@ -1516,6 +1520,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "unit",
         "comment": "int8_t",
         "min": -128.0,
@@ -1536,6 +1541,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "unit",
         "comment": "int16_t",
         "min": -32768.0,
@@ -1556,6 +1562,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "unit",
         "comment": "int32_t",
         "min": -2147480000.0,
@@ -1576,6 +1583,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "unit",
         "comment": "int64_t",
         "min": -100000000000000.0,
@@ -1596,6 +1604,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "unit",
         "comment": "float4",
         "min": -1000.0,
@@ -1616,6 +1625,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "unit",
         "comment": "double8",
         "min": -1000.0,

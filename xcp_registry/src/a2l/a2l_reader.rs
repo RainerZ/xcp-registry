@@ -587,6 +587,11 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
         // Axes of a CURVE or MAP
         mc_support_data = set_axes(mc_support_data, &axes);
 
+        // A characteristic is writable, unless READ_ONLY
+        if characteristic.read_only.is_some() {
+            mc_support_data = mc_support_data.set_qualifier(McObjectQualifier::ReadOnly);
+        }
+
         // Dimension and type
         let dim_type = McDimType::new(value_type, x_dim, y_dim);
 
@@ -619,9 +624,6 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
     for measurement in &module.measurement {
         let name = measurement.get_name().to_string();
 
-        // @@@@ TODO: implement explicit READ/WRITE access
-        let _read_write = measurement.read_write.is_some();
-
         let datatype = measurement.datatype;
         let lower_limit = measurement.lower_limit;
         let upper_limit = measurement.upper_limit;
@@ -652,6 +654,11 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
             mc_support_data = mc_support_data.set_unit(u);
         } else if let Some(u) = phys_unit.as_ref() {
             mc_support_data = mc_support_data.set_unit(u.unit.clone());
+        }
+
+        // A measurement is read only, unless READ_WRITE
+        if measurement.read_write.is_some() {
+            mc_support_data = mc_support_data.set_read_write();
         }
 
         // Dimension and type
@@ -756,6 +763,10 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
             mc_support_data = mc_support_data.set_unit(u);
         } else if let Some(u) = axis_pts.phys_unit.as_ref() {
             mc_support_data = mc_support_data.set_unit(u.unit.clone());
+        }
+        // An axis is writable, unless READ_ONLY
+        if axis_pts.read_only.is_some() {
+            mc_support_data = mc_support_data.set_qualifier(McObjectQualifier::ReadOnly);
         }
         if axis_pts.input_quantity != "NO_INPUT_QUANTITY" {
             mc_support_data = mc_support_data.set_x_axis_input_quantity(Some(axis_pts.input_quantity.clone()));
@@ -911,7 +922,11 @@ fn registry_load_a2lfile(registry: &mut Registry, a2l_file: &a2lfile::A2lFile) -
         // Metadata, dimension and type
         let comment = &instance.long_identifier;
         let value_type = McValueType::TypeDef(instance.type_ref.clone().into());
-        let mc_support_data = McSupportData::new(object_type).set_comment(comment.clone());
+        let mut mc_support_data = McSupportData::new(object_type).set_comment(comment.clone());
+        // An instance of measurements is read only, unless READ_WRITE
+        if object_type == McObjectType::Measurement && instance.read_write.is_some() {
+            mc_support_data = mc_support_data.set_read_write();
+        }
         let dim_type = McDimType::new(value_type, x_dim, y_dim);
 
         // Address

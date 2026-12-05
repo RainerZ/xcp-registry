@@ -4,7 +4,7 @@
     "name": "cpp_demo",
     "description": "created from a2lfile project cpp_demo",
     "version": {
-      "epk": "22_27_57",
+      "epk": "V2.3",
       "epk_addr": 2147483648
     }
   },
@@ -44,7 +44,7 @@
       "addr": 2147483648,
       "addr_ext": 0,
       "mem_addr": 0,
-      "size": 8,
+      "size": 32,
       "number": 0
     },
     {
@@ -53,7 +53,7 @@
       "addr": 2147549184,
       "addr_ext": 0,
       "mem_addr": 0,
-      "size": 8,
+      "size": 192,
       "number": 1
     },
     {
@@ -109,9 +109,76 @@
             "max": 999999.0
           },
           "offset": 4
+        },
+        {
+          "name": "test_axis_x",
+          "dim_type": {
+            "value_type": "Float32Ieee",
+            "x_dim": 7,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Axis",
+            "unit": "nm",
+            "comment": "Demo x axis",
+            "min": -10.0,
+            "max": 10.0
+          },
+          "offset": 8
+        },
+        {
+          "name": "test_axis_y",
+          "dim_type": {
+            "value_type": "Float32Ieee",
+            "x_dim": 4,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Axis",
+            "unit": "rpm",
+            "comment": "Demo y axis",
+            "min": 0.0,
+            "max": 1000.0
+          },
+          "offset": 36
+        },
+        {
+          "name": "test_curve",
+          "dim_type": {
+            "value_type": "Float32Ieee",
+            "x_dim": 7,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "ms",
+            "comment": "Demo curve",
+            "min": 0.0,
+            "max": 100.0,
+            "x_axis_ref": "THIS.test_axis_x"
+          },
+          "offset": 52
+        },
+        {
+          "name": "test_map",
+          "dim_type": {
+            "value_type": "Float32Ieee",
+            "x_dim": 7,
+            "y_dim": 4
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "ms",
+            "comment": "Demo map",
+            "min": 0.0,
+            "max": 100.0,
+            "x_axis_ref": "THIS.test_axis_x",
+            "y_axis_ref": "THIS.test_axis_y"
+          },
+          "offset": 80
         }
       ],
-      "size": 8
+      "size": 192
     },
     {
       "name": "LookupTableT",
@@ -257,6 +324,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Signal generator output",
         "min": -100.0,
         "max": 100.0
@@ -265,7 +333,7 @@
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 24,
+        "a2l_addr": 40,
         "a2l_addr_ext": 3
       }
     },
@@ -276,6 +344,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "s",
         "comment": "Signal generator time",
         "min": 0.0,
@@ -296,6 +365,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Signal generator output",
         "min": -100.0,
         "max": 100.0
@@ -304,7 +374,7 @@
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 65560,
+        "a2l_addr": 4194344,
         "a2l_addr_ext": 3
       }
     },
@@ -315,6 +385,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "s",
         "comment": "Signal generator time",
         "min": 0.0,
@@ -324,7 +395,7 @@
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 131040,
+        "a2l_addr": 4259808,
         "a2l_addr_ext": 2
       }
     },
@@ -335,6 +406,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "offset": -50.0,
         "comment": "Motor temperature in °C",
         "min": -50.0,
@@ -344,7 +416,7 @@
         "event_id": 2,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 131072,
+        "a2l_addr": 8388608,
         "a2l_addr_ext": 3
       }
     },
@@ -355,6 +427,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "km/h",
         "comment": "Speed in km/h",
         "min": 0.0,
@@ -364,7 +437,7 @@
         "event_id": 2,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 131072,
+        "a2l_addr": 8388608,
         "a2l_addr_ext": 4
       }
     },
@@ -375,6 +448,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Mainloop loop counter",
         "min": 0.0,
         "max": 65535.0
@@ -383,7 +457,7 @@
         "event_id": 2,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 131072,
+        "a2l_addr": 8388608,
         "a2l_addr_ext": 5
       }
     },
@@ -394,6 +468,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Sum of SigGen1 and SigGen2 value",
         "min": -1000000000000.0,
         "max": 1000000000000.0
@@ -402,7 +477,7 @@
         "event_id": 2,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 131072,
+        "a2l_addr": 8388608,
         "a2l_addr_ext": 6
       }
     },
@@ -413,6 +488,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "factor": 0.001,
         "comment": "Mainloop cycle time",
         "min": 0.0,
@@ -422,7 +498,7 @@
         "event_id": 2,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 131072,
+        "a2l_addr": 8388608,
         "a2l_addr_ext": 7
       }
     },
@@ -434,6 +510,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Mainloop cycle time histogram",
         "min": 0.0,
         "max": 4294970000.0
@@ -442,7 +519,7 @@
         "event_id": 2,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 131072,
+        "a2l_addr": 8388608,
         "a2l_addr_ext": 8
       }
     },

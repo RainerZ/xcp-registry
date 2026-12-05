@@ -4,13 +4,13 @@
     "name": "multi_thread_demo",
     "description": "created from a2lfile project multi_thread_demo",
     "version": {
-      "epk": "V4_18_12_34",
+      "epk": "V5_19_30_49",
       "epk_addr": 2147483648
     }
   },
   "event_list": [
     {
-      "name": "task_1",
+      "name": "batch_done",
       "index": 0,
       "id": 0,
       "target_cycle_time_ns": 0,
@@ -19,7 +19,7 @@
       "cfa": 0
     },
     {
-      "name": "task_2",
+      "name": "jpeg",
       "index": 0,
       "id": 1,
       "target_cycle_time_ns": 0,
@@ -28,7 +28,7 @@
       "cfa": 0
     },
     {
-      "name": "task_3",
+      "name": "work_done",
       "index": 0,
       "id": 2,
       "target_cycle_time_ns": 0,
@@ -37,45 +37,9 @@
       "cfa": 0
     },
     {
-      "name": "task_4",
+      "name": "mainloop",
       "index": 0,
       "id": 3,
-      "target_cycle_time_ns": 0,
-      "function": null,
-      "unit": null,
-      "cfa": 0
-    },
-    {
-      "name": "task_5",
-      "index": 0,
-      "id": 4,
-      "target_cycle_time_ns": 0,
-      "function": null,
-      "unit": null,
-      "cfa": 0
-    },
-    {
-      "name": "task_6",
-      "index": 0,
-      "id": 5,
-      "target_cycle_time_ns": 0,
-      "function": null,
-      "unit": null,
-      "cfa": 0
-    },
-    {
-      "name": "task_7",
-      "index": 0,
-      "id": 6,
-      "target_cycle_time_ns": 0,
-      "function": null,
-      "unit": null,
-      "cfa": 0
-    },
-    {
-      "name": "task_8",
-      "index": 0,
-      "id": 7,
       "target_cycle_time_ns": 0,
       "function": null,
       "unit": null,
@@ -98,22 +62,31 @@
       "addr": 2147549184,
       "addr_ext": 0,
       "mem_addr": 0,
-      "size": 56,
+      "size": 16,
       "number": 1
+    },
+    {
+      "name": "mandelbrot",
+      "index": 2,
+      "addr": 2147614720,
+      "addr_ext": 0,
+      "mem_addr": 0,
+      "size": 40,
+      "number": 2
     }
   ],
   "typedef_list": [],
   "instance_list": [
     {
-      "name": "params.counter_max",
+      "name": "params.start_request",
       "dim_type": {
-        "value_type": "Uword"
+        "value_type": "Ulong"
       },
       "mc_support_data": {
         "object_type": "Characteristic",
-        "comment": "Max counter value, wrap around",
+        "comment": "Increment to ask the work for a new batch",
         "min": 0.0,
-        "max": 65535.0
+        "max": 4294970000.0
       },
       "address": {
         "addr_mode": "A2l",
@@ -121,16 +94,32 @@
       }
     },
     {
-      "name": "params.ampl",
+      "name": "params.auto_restart",
       "dim_type": {
-        "value_type": "Float64Ieee"
+        "value_type": "Ubyte"
       },
       "mc_support_data": {
         "object_type": "Characteristic",
-        "unit": "Volt",
-        "comment": "Amplitude",
+        "comment": "Ask the work for a new batch cyclically while no batch is running",
         "min": 0.0,
-        "max": 100.0
+        "max": 1.0
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147549188
+      }
+    },
+    {
+      "name": "params.poll_us",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "unit": "us",
+        "comment": "Worker poll interval when there is nothing to do",
+        "min": 10.0,
+        "max": 1000000.0
       },
       "address": {
         "addr_mode": "A2l",
@@ -138,194 +127,169 @@
       }
     },
     {
-      "name": "params.period",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Characteristic",
-        "unit": "s",
-        "comment": "Period",
-        "min": 0.1,
-        "max": 10.0
-      },
-      "address": {
-        "addr_mode": "A2l",
-        "a2l_addr": 2147549200
-      }
-    },
-    {
-      "name": "params.filter",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Characteristic",
-        "comment": "Filter coefficient",
-        "min": 0.0,
-        "max": 1.0
-      },
-      "address": {
-        "addr_mode": "A2l",
-        "a2l_addr": 2147549208
-      }
-    },
-    {
-      "name": "params.clip_max",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Characteristic",
-        "unit": "Volt",
-        "comment": "Maximum value for clipping function",
-        "min": -100.0,
-        "max": 100.0
-      },
-      "address": {
-        "addr_mode": "A2l",
-        "a2l_addr": 2147549216
-      }
-    },
-    {
-      "name": "params.clip_min",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Characteristic",
-        "unit": "Volt",
-        "comment": "Minimum value for clipping function",
-        "min": -100.0,
-        "max": 100.0
-      },
-      "address": {
-        "addr_mode": "A2l",
-        "a2l_addr": 2147549224
-      }
-    },
-    {
-      "name": "params.delay_us",
+      "name": "params.cycle_us",
       "dim_type": {
         "value_type": "Ulong"
       },
       "mc_support_data": {
         "object_type": "Characteristic",
         "unit": "us",
-        "comment": "task delay time in us",
+        "comment": "Main loop cycle time",
+        "min": 100.0,
+        "max": 1000000.0
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147549196
+      }
+    },
+    {
+      "name": "mandelbrot.x",
+      "dim_type": {
+        "value_type": "Float64Ieee"
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "Center of the area to render, real part",
+        "min": -2.0,
+        "max": 2.0
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147614720
+      }
+    },
+    {
+      "name": "mandelbrot.y",
+      "dim_type": {
+        "value_type": "Float64Ieee"
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "Center of the area to render, imaginary part",
+        "min": -2.0,
+        "max": 2.0
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147614728
+      }
+    },
+    {
+      "name": "mandelbrot.width",
+      "dim_type": {
+        "value_type": "Float64Ieee"
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "Width of the area to render",
+        "min": 0.0,
+        "max": 4.0
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147614736
+      }
+    },
+    {
+      "name": "mandelbrot.zoom",
+      "dim_type": {
+        "value_type": "Float64Ieee"
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "Zoom factor per image in continuous mode, 1 = no zoom, < 1 zooms in",
+        "min": 0.5,
+        "max": 2.0
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147614744
+      }
+    },
+    {
+      "name": "mandelbrot.images",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "Images of a zoom sequence in continuous mode, 0 = restart at the width limit only",
         "min": 0.0,
         "max": 1000000.0
       },
       "address": {
         "addr_mode": "A2l",
-        "a2l_addr": 2147549232
+        "a2l_addr": 2147614752
       }
     },
     {
-      "name": "params.run",
+      "name": "mandelbrot.continuous",
       "dim_type": {
         "value_type": "Ubyte"
       },
       "mc_support_data": {
         "object_type": "Characteristic",
-        "comment": "stop task",
+        "comment": "Render a new image in every batch (with params.auto_restart), a PNG file is written for the first image only",
         "min": 0.0,
         "max": 1.0
       },
       "address": {
         "addr_mode": "A2l",
-        "a2l_addr": 2147549236
+        "a2l_addr": 2147614756
       }
     },
     {
-      "name": "task_1.array",
+      "name": "pixels",
       "dim_type": {
-        "value_type": "Ulong",
-        "x_dim": 256
+        "value_type": "Ubyte",
+        "x_dim": 1600,
+        "y_dim": 1200
       },
       "mc_support_data": {
         "object_type": "Characteristic",
-        "comment": "task array (to increase measurement workload)",
+        "comment": "Mandelbrot iteration count per pixel, 255 = in the set",
         "min": 0.0,
-        "max": 4294970000.0
+        "max": 255.0
       },
       "address": {
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 64488,
-        "a2l_addr_ext": 2
+        "a2l_addr": 1936256,
+        "a2l_addr_ext": 1
       }
     },
     {
-      "name": "task_3.array",
+      "name": "jpeg",
       "dim_type": {
-        "value_type": "Ulong",
-        "x_dim": 256
+        "value_type": "Ubyte",
+        "x_dim": 1024,
+        "y_dim": 256
       },
       "mc_support_data": {
         "object_type": "Characteristic",
-        "comment": "task array (to increase measurement workload)",
+        "comment": "JPEG image, the first jpeg_size bytes are valid",
         "min": 0.0,
-        "max": 4294970000.0
+        "max": 255.0
       },
       "address": {
-        "event_id": 2,
+        "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 8453096,
-        "a2l_addr_ext": 2
+        "a2l_addr": 1671944,
+        "a2l_addr_ext": 1
       }
     },
     {
-      "name": "task_5.array",
+      "name": "jpeg_size",
       "dim_type": {
-        "value_type": "Ulong",
-        "x_dim": 256
+        "value_type": "Ulong"
       },
       "mc_support_data": {
-        "object_type": "Characteristic",
-        "comment": "task array (to increase measurement workload)",
-        "min": 0.0,
-        "max": 4294970000.0
-      },
-      "address": {
-        "event_id": 4,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 16841704,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_4.array",
-      "dim_type": {
-        "value_type": "Ulong",
-        "x_dim": 256
-      },
-      "mc_support_data": {
-        "object_type": "Characteristic",
-        "comment": "task array (to increase measurement workload)",
-        "min": 0.0,
-        "max": 4294970000.0
-      },
-      "address": {
-        "event_id": 3,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 12647400,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_2.array",
-      "dim_type": {
-        "value_type": "Ulong",
-        "x_dim": 256
-      },
-      "mc_support_data": {
-        "object_type": "Characteristic",
-        "comment": "task array (to increase measurement workload)",
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Size of the JPEG image in bytes",
         "min": 0.0,
         "max": 4294970000.0
       },
@@ -333,97 +297,180 @@
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 4258792,
-        "a2l_addr_ext": 2
+        "a2l_addr": 1671936,
+        "a2l_addr_ext": 1
       }
     },
     {
-      "name": "task_6.array",
+      "name": "jpeg_image",
       "dim_type": {
-        "value_type": "Ulong",
-        "x_dim": 256
+        "value_type": "Ulong"
       },
       "mc_support_data": {
-        "object_type": "Characteristic",
-        "comment": "task array (to increase measurement workload)",
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Number of the image",
         "min": 0.0,
         "max": 4294970000.0
       },
       "address": {
-        "event_id": 5,
+        "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 21036008,
+        "a2l_addr": 1671940,
+        "a2l_addr_ext": 1
+      }
+    },
+    {
+      "name": "batch_running",
+      "dim_type": {
+        "value_type": "Ubyte"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Batch is running",
+        "min": 0.0,
+        "max": 255.0
+      },
+      "address": {
+        "event_id": 3,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 12648343,
         "a2l_addr_ext": 2
       }
     },
     {
-      "name": "task_7.array",
+      "name": "work_remaining",
       "dim_type": {
-        "value_type": "Ulong",
-        "x_dim": 256
+        "value_type": "Ulong"
       },
       "mc_support_data": {
-        "object_type": "Characteristic",
-        "comment": "task array (to increase measurement workload)",
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Number of work items not fetched yet",
         "min": 0.0,
         "max": 4294970000.0
       },
       "address": {
-        "event_id": 6,
+        "event_id": 3,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 25230312,
+        "a2l_addr": 12648332,
         "a2l_addr_ext": 2
       }
     },
     {
-      "name": "task_8.array",
+      "name": "work_done",
       "dim_type": {
-        "value_type": "Ulong",
-        "x_dim": 256
+        "value_type": "Ulong"
       },
       "mc_support_data": {
-        "object_type": "Characteristic",
-        "comment": "task array (to increase measurement workload)",
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Number of work items completed",
         "min": 0.0,
         "max": 4294970000.0
       },
       "address": {
-        "event_id": 7,
+        "event_id": 3,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 29424616,
+        "a2l_addr": 12648328,
         "a2l_addr_ext": 2
       }
     },
     {
-      "name": "task_1.counter",
+      "name": "batch_count",
       "dim_type": {
-        "value_type": "Uword"
+        "value_type": "Ulong"
       },
       "mc_support_data": {
         "object_type": "Measurement",
-        "comment": "Mainloop counter",
+        "qualifier": "ReadWrite",
+        "comment": "Number of completed batches",
         "min": 0.0,
-        "max": 65535.0
+        "max": 4294970000.0
       },
       "address": {
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 64446,
+        "a2l_addr": 65436,
         "a2l_addr_ext": 2
       }
     },
     {
-      "name": "task_1.channel1",
+      "name": "batch_errors",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Number of completed batches with an invalid result",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 65432,
+        "a2l_addr_ext": 2
+      }
+    },
+    {
+      "name": "batch_size",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Number of work items of the batch",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 65424,
+        "a2l_addr_ext": 2
+      }
+    },
+    {
+      "name": "batch_time",
+      "dim_type": {
+        "value_type": "Ulonglong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "factor": 0.001,
+        "comment": "Runtime of the batch until all work items were completed",
+        "min": 0.0,
+        "max": 100000000.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 65408,
+        "a2l_addr_ext": 2
+      }
+    },
+    {
+      "name": "batch_speedup",
       "dim_type": {
         "value_type": "Float64Ieee"
       },
       "mc_support_data": {
         "object_type": "Measurement",
-        "comment": "task sine wave signal",
+        "qualifier": "ReadWrite",
+        "comment": "Sum of work item durations / runtime of the batch",
         "min": -1000000000000.0,
         "max": 1000000000000.0
       },
@@ -431,56 +478,40 @@
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 64424,
+        "a2l_addr": 65400,
         "a2l_addr_ext": 2
       }
     },
     {
-      "name": "task_1.channel2",
+      "name": "batch_duration",
       "dim_type": {
-        "value_type": "Float64Ieee"
+        "value_type": "Ulonglong"
       },
       "mc_support_data": {
         "object_type": "Measurement",
-        "comment": "task square wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
+        "qualifier": "ReadWrite",
+        "factor": 0.001,
+        "comment": "Overall duration of the batch, from batch start until work_complete returned",
+        "min": 0.0,
+        "max": 100000000.0
       },
       "address": {
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 64416,
+        "a2l_addr": 65392,
         "a2l_addr_ext": 2
       }
     },
     {
-      "name": "task_1.channel3",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sawtooth signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 0,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 64408,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_3.counter",
+      "name": "worker_id",
       "dim_type": {
         "value_type": "Uword"
       },
       "mc_support_data": {
         "object_type": "Measurement",
-        "comment": "Mainloop counter",
+        "qualifier": "ReadWrite",
+        "comment": "Index of the worker thread which completed the work item",
         "min": 0.0,
         "max": 65535.0
       },
@@ -488,520 +519,69 @@
         "event_id": 2,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 8453054,
+        "a2l_addr": 8454134,
         "a2l_addr_ext": 2
       }
     },
     {
-      "name": "task_3.channel1",
+      "name": "work_index",
       "dim_type": {
-        "value_type": "Float64Ieee"
+        "value_type": "Ulong"
       },
       "mc_support_data": {
         "object_type": "Measurement",
-        "comment": "task sine wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
+        "qualifier": "ReadWrite",
+        "comment": "Index of the completed work item",
+        "min": 0.0,
+        "max": 4294970000.0
       },
       "address": {
         "event_id": 2,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 8453032,
+        "a2l_addr": 8454128,
         "a2l_addr_ext": 2
       }
     },
     {
-      "name": "task_3.channel2",
+      "name": "work_time",
       "dim_type": {
-        "value_type": "Float64Ieee"
+        "value_type": "Ulonglong"
       },
       "mc_support_data": {
         "object_type": "Measurement",
-        "comment": "task square wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
+        "qualifier": "ReadWrite",
+        "factor": 0.001,
+        "comment": "Duration of the work item",
+        "min": 0.0,
+        "max": 1000000.0
       },
       "address": {
         "event_id": 2,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 8453024,
+        "a2l_addr": 8454120,
         "a2l_addr_ext": 2
       }
     },
     {
-      "name": "task_3.channel3",
+      "name": "work_latency",
       "dim_type": {
-        "value_type": "Float64Ieee"
+        "value_type": "Ulonglong"
       },
       "mc_support_data": {
         "object_type": "Measurement",
-        "comment": "task sawtooth signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
+        "qualifier": "ReadWrite",
+        "factor": 0.001,
+        "comment": "Time from batch start to start of the work item",
+        "min": 0.0,
+        "max": 10000000.0
       },
       "address": {
         "event_id": 2,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 8453016,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_5.counter",
-      "dim_type": {
-        "value_type": "Uword"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Mainloop counter",
-        "min": 0.0,
-        "max": 65535.0
-      },
-      "address": {
-        "event_id": 4,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 16841662,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_5.channel1",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sine wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 4,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 16841640,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_5.channel2",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task square wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 4,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 16841632,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_5.channel3",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sawtooth signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 4,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 16841624,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_4.counter",
-      "dim_type": {
-        "value_type": "Uword"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Mainloop counter",
-        "min": 0.0,
-        "max": 65535.0
-      },
-      "address": {
-        "event_id": 3,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 12647358,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_4.channel1",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sine wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 3,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 12647336,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_4.channel2",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task square wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 3,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 12647328,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_4.channel3",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sawtooth signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 3,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 12647320,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_2.counter",
-      "dim_type": {
-        "value_type": "Uword"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Mainloop counter",
-        "min": 0.0,
-        "max": 65535.0
-      },
-      "address": {
-        "event_id": 1,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 4258750,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_2.channel1",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sine wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 1,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 4258728,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_2.channel2",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task square wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 1,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 4258720,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_2.channel3",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sawtooth signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 1,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 4258712,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_6.counter",
-      "dim_type": {
-        "value_type": "Uword"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Mainloop counter",
-        "min": 0.0,
-        "max": 65535.0
-      },
-      "address": {
-        "event_id": 5,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 21035966,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_6.channel1",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sine wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 5,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 21035944,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_6.channel2",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task square wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 5,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 21035936,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_6.channel3",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sawtooth signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 5,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 21035928,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_7.counter",
-      "dim_type": {
-        "value_type": "Uword"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Mainloop counter",
-        "min": 0.0,
-        "max": 65535.0
-      },
-      "address": {
-        "event_id": 6,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 25230270,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_7.channel1",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sine wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 6,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 25230248,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_7.channel2",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task square wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 6,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 25230240,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_7.channel3",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sawtooth signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 6,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 25230232,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_8.counter",
-      "dim_type": {
-        "value_type": "Uword"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Mainloop counter",
-        "min": 0.0,
-        "max": 65535.0
-      },
-      "address": {
-        "event_id": 7,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 29424574,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_8.channel1",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sine wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 7,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 29424552,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_8.channel2",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task square wave signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 7,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 29424544,
-        "a2l_addr_ext": 2
-      }
-    },
-    {
-      "name": "task_8.channel3",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "task sawtooth signal",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 7,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 29424536,
+        "a2l_addr": 8454112,
         "a2l_addr_ext": 2
       }
     }

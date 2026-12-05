@@ -4,13 +4,13 @@
     "name": "hello_xcp_cpp",
     "description": "created from a2lfile project hello_xcp_cpp",
     "version": {
-      "epk": "22_27_56",
+      "epk": "V2.3",
       "epk_addr": 2147483648
     }
   },
   "event_list": [
     {
-      "name": "calc64",
+      "name": "calcAvg",
       "index": 0,
       "id": 0,
       "target_cycle_time_ns": 0,
@@ -35,16 +35,16 @@
       "addr": 2147483648,
       "addr_ext": 0,
       "mem_addr": 0,
-      "size": 8,
+      "size": 32,
       "number": 0
     },
     {
-      "name": "Parameters",
+      "name": "params",
       "index": 1,
       "addr": 2147549184,
       "addr_ext": 0,
       "mem_addr": 0,
-      "size": 16,
+      "size": 120,
       "number": 1
     }
   ],
@@ -52,6 +52,53 @@
     {
       "name": "ParametersT",
       "fields": [
+        {
+          "name": "delay_us",
+          "dim_type": {
+            "value_type": "Ulong",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "us",
+            "comment": "Mainloop delay time in us",
+            "min": 0.0,
+            "max": 500000.0
+          },
+          "offset": 0
+        },
+        {
+          "name": "counter_max",
+          "dim_type": {
+            "value_type": "Uword",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "comment": "Maximum counter value",
+            "min": 0.0,
+            "max": 65535.0
+          },
+          "offset": 4
+        },
+        {
+          "name": "counter_state",
+          "dim_type": {
+            "value_type": "Ubyte",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "0 \"OFF\" 1 \"ON\" 2 \"STANDBY\"",
+            "comment": "Counter state",
+            "min": 0.0,
+            "max": 2.0
+          },
+          "offset": 6
+        },
         {
           "name": "min",
           "dim_type": {
@@ -65,7 +112,7 @@
             "min": -100.0,
             "max": 100.0
           },
-          "offset": 0
+          "offset": 8
         },
         {
           "name": "max",
@@ -80,10 +127,58 @@
             "min": -100.0,
             "max": 100.0
           },
-          "offset": 8
+          "offset": 16
+        },
+        {
+          "name": "map",
+          "dim_type": {
+            "value_type": "Ubyte",
+            "x_dim": 4,
+            "y_dim": 8
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "comment": "Demo map",
+            "min": 0.0,
+            "max": 100.0,
+            "x_axis_conv": "NO_COMPU_METHOD",
+            "y_axis_conv": "NO_COMPU_METHOD"
+          },
+          "offset": 24
+        },
+        {
+          "name": "axis",
+          "dim_type": {
+            "value_type": "Uword",
+            "x_dim": 16,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Axis",
+            "comment": "Demo axis",
+            "min": 0.0,
+            "max": 100.0
+          },
+          "offset": 88
+        },
+        {
+          "name": "curve",
+          "dim_type": {
+            "value_type": "Uword",
+            "x_dim": 16,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "comment": "Demo curve",
+            "min": 0.0,
+            "max": 2000.0,
+            "x_axis_conv": "NO_COMPU_METHOD"
+          },
+          "offset": 56
         }
       ],
-      "size": 16
+      "size": 120
     },
     {
       "name": "FloatingAverage",
@@ -99,7 +194,7 @@
             "object_type": "Measurement",
             "comment": "Current position in the ring buffer",
             "min": 0.0,
-            "max": 0.0
+            "max": 1000000000000.0
           },
           "offset": 0
         },
@@ -114,7 +209,7 @@
             "object_type": "Measurement",
             "comment": "Number of samples collected so far",
             "min": 0.0,
-            "max": 0.0
+            "max": 255.0
           },
           "offset": 8
         },
@@ -128,13 +223,28 @@
           "mc_support_data": {
             "object_type": "Measurement",
             "comment": "Running sum of all samples",
-            "min": 0.0,
-            "max": 0.0
+            "min": -1000000000000.0,
+            "max": 1000000000000.0
           },
           "offset": 16
+        },
+        {
+          "name": "samples_",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Measurement",
+            "comment": "Ring buffer for samples",
+            "min": -1000000000000.0,
+            "max": 1000000000000.0
+          },
+          "offset": 24
         }
       ],
-      "size": 1048
+      "size": 536
     }
   ],
   "instance_list": [
@@ -145,6 +255,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "V",
         "comment": "Input value for floating average",
         "min": 0.0,
@@ -164,6 +275,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Current calculated average",
         "min": -1000000000000.0,
         "max": 1000000000000.0
@@ -182,6 +294,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Current position in ring buffer",
         "min": 0.0,
         "max": 1000000000000.0
@@ -200,6 +313,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Number of samples collected",
         "min": 0.0,
         "max": 255.0
@@ -218,6 +332,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Running sum of all samples",
         "min": -1000000000000.0,
         "max": 1000000000000.0
@@ -236,6 +351,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Global counter variable",
         "min": 0.0,
         "max": 65535.0
@@ -244,7 +360,7 @@
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 65536,
+        "a2l_addr": 4194304,
         "a2l_addr_ext": 3
       }
     },
@@ -255,6 +371,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Local counter variable",
         "min": 0.0,
         "max": 65535.0
@@ -263,7 +380,7 @@
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 65536,
+        "a2l_addr": 4194304,
         "a2l_addr_ext": 4
       }
     },
@@ -274,6 +391,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "V",
         "comment": "Input voltage",
         "min": -100.0,
@@ -283,69 +401,33 @@
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 65536,
+        "a2l_addr": 4194304,
         "a2l_addr_ext": 5
       }
     },
     {
-      "name": "average_voltage1",
+      "name": "average_voltage",
       "dim_type": {
         "value_type": "Float64Ieee"
       },
       "mc_support_data": {
         "object_type": "Measurement",
-        "comment": "Calculated average <128> on input_voltage",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
+        "qualifier": "ReadWrite",
+        "unit": "V",
+        "comment": "Calculated average voltage on input_voltage",
+        "min": -100.0,
+        "max": 100.0
       },
       "address": {
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 65536,
+        "a2l_addr": 4194304,
         "a2l_addr_ext": 6
       }
     },
     {
-      "name": "average_voltage2",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Calculated average <64>on input_voltage-10",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 1,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 65536,
-        "a2l_addr_ext": 7
-      }
-    },
-    {
-      "name": "average_voltage3",
-      "dim_type": {
-        "value_type": "Float64Ieee"
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Calculated average <64> on input_voltage+10",
-        "min": -1000000000000.0,
-        "max": 1000000000000.0
-      },
-      "address": {
-        "event_id": 1,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 65536,
-        "a2l_addr_ext": 8
-      }
-    },
-    {
-      "name": "Parameters",
+      "name": "params",
       "dim_type": {
         "value_type": {
           "TypeDef": "ParametersT"
@@ -353,7 +435,7 @@
       },
       "mc_support_data": {
         "object_type": "Characteristic",
-        "comment": "Random number generator parameters"
+        "comment": "Demo calibration parameters for hello_xcp_cpp example"
       },
       "address": {
         "addr_mode": "A2l",
@@ -369,6 +451,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "This instance of FloatingAverage"
       },
       "address": {
@@ -379,7 +462,7 @@
       }
     },
     {
-      "name": "average_filter1",
+      "name": "average_filter",
       "dim_type": {
         "value_type": {
           "TypeDef": "FloatingAverage"
@@ -387,52 +470,15 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Local (stack) instance of FloatingAverage<128>"
       },
       "address": {
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 65536,
-        "a2l_addr_ext": 9
-      }
-    },
-    {
-      "name": "average_filter2",
-      "dim_type": {
-        "value_type": {
-          "TypeDef": "FloatingAverage"
-        }
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Heap RAII instance of FloatingAverage<64>"
-      },
-      "address": {
-        "event_id": 1,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 65536,
-        "a2l_addr_ext": 10
-      }
-    },
-    {
-      "name": "average_filter3",
-      "dim_type": {
-        "value_type": {
-          "TypeDef": "FloatingAverage"
-        }
-      },
-      "mc_support_data": {
-        "object_type": "Measurement",
-        "comment": "Heap instance of FloatingAverage<64>"
-      },
-      "address": {
-        "event_id": 1,
-        "addr_offset": 0,
-        "addr_mode": "A2lEvent",
-        "a2l_addr": 65536,
-        "a2l_addr_ext": 11
+        "a2l_addr": 4194304,
+        "a2l_addr_ext": 7
       }
     }
   ]

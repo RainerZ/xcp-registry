@@ -305,6 +305,7 @@
       },
       "mc_support_data": {
         "object_type": "Characteristic",
+        "qualifier": "ReadOnly",
         "comment": "Cycle time histogram",
         "min": 0.0,
         "max": 4294967295.0,

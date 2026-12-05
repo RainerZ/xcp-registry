@@ -285,6 +285,72 @@ mod test {
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
+    // A CHARACTERISTIC or AXIS_PTS is writable unless READ_ONLY, a MEASUREMENT is read only unless READ_WRITE.
+    // The qualifier is loaded, written and loaded again
+    #[test]
+    fn test_load_a2l_read_only_and_read_write() {
+        let dir = test_dir("read_only_and_read_write");
+        let path = dir.join("test.a2l");
+        std::fs::write(
+            &path,
+            r#"ASAP2_VERSION 1 71
+/begin PROJECT test ""
+/begin HEADER "" PROJECT_NO XCPLITE__ACSDD /end HEADER
+/begin MODULE test ""
+/begin RECORD_LAYOUT U8 FNC_VALUES 1 UBYTE ROW_DIR DIRECT /end RECORD_LAYOUT
+/begin RECORD_LAYOUT A_F32 AXIS_PTS_X 1 FLOAT32_IEEE INDEX_INCR DIRECT /end RECORD_LAYOUT
+/begin CHARACTERISTIC param "" VALUE 0x1000 U8 0 NO_COMPU_METHOD 0 255 /end CHARACTERISTIC
+/begin CHARACTERISTIC param_ro "" VALUE 0x1001 U8 0 NO_COMPU_METHOD 0 255 READ_ONLY /end CHARACTERISTIC
+/begin AXIS_PTS axis "" 0x1010 NO_INPUT_QUANTITY A_F32 0 NO_COMPU_METHOD 4 0 20 /end AXIS_PTS
+/begin AXIS_PTS axis_ro "" 0x1020 NO_INPUT_QUANTITY A_F32 0 NO_COMPU_METHOD 4 0 20 READ_ONLY /end AXIS_PTS
+/begin MEASUREMENT signal "" UBYTE NO_COMPU_METHOD 0 0 0 255 ECU_ADDRESS 0x2000 /end MEASUREMENT
+/begin MEASUREMENT signal_rw "" UBYTE NO_COMPU_METHOD 0 0 0 255 ECU_ADDRESS 0x2001 READ_WRITE /end MEASUREMENT
+/end MODULE
+/end PROJECT
+"#,
+        )
+        .unwrap();
+        let expected = [
+            ("param", McObjectQualifier::Default),
+            ("param_ro", McObjectQualifier::ReadOnly),
+            ("axis", McObjectQualifier::Default),
+            ("axis_ro", McObjectQualifier::ReadOnly),
+            ("signal", McObjectQualifier::Default),
+            ("signal_rw", McObjectQualifier::ReadWrite),
+        ];
+        let check = |reg: &Registry| {
+            for (name, qualifier) in expected {
+                let instance = reg
+                    .instance_list
+                    .get_instance(name, McObjectType::Unspecified, None)
+                    .unwrap_or_else(|| panic!("{name} not loaded"));
+                assert_eq!(instance.get_mc_support_data().qualifier, qualifier, "{name}");
+            }
+        };
+
+        let mut reg = Registry::new();
+        reg.load_a2l(&path, true, true, true, false).unwrap();
+        check(&reg);
+
+        let written = dir.join("written.a2l");
+        reg.write_a2l(&written, "test", "test", "", "test", "XCPLITE__ACSDD", false).unwrap();
+        let text = std::fs::read_to_string(&written).unwrap();
+        let line = |name: &str| {
+            text.lines()
+                .find(|l| l.contains(&format!(" {name} \"")))
+                .unwrap_or_else(|| panic!("{name} not written"))
+                .to_string()
+        };
+        assert!(!line("param").contains("READ_ONLY") && line("param_ro").contains(" READ_ONLY"));
+        assert!(!line("axis").contains("READ_ONLY") && line("axis_ro").contains(" READ_ONLY"));
+        assert!(!line("signal").contains("READ_WRITE") && line("signal_rw").contains(" READ_WRITE"));
+
+        let mut reg = Registry::new();
+        reg.load_a2l(&written, true, true, true, false).unwrap();
+        check(&reg);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
     // Curves and maps as XCPlite writes them: no MATRIX_DIM, the extents are the axis points of the AXIS_DESCRs (x first, then y).
     // A shared axis (COM_AXIS) is an AXIS_PTS object of its own, a fixed axis (FIX_AXIS) is described by its conversion, and
     // flattening resolves the axis reference THIS.<field> of a typedef to the axis of the same instance

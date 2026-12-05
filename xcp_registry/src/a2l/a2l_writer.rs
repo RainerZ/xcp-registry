@@ -701,6 +701,10 @@ impl McInstance {
             let instance_name = self.get_unique_name(writer.registry);
             write!(writer, r#"/begin INSTANCE {instance_name} "{comment}" {type_name} 0x{addr:X} ECU_ADDRESS_EXTENSION {ext}"#)?;
             write_dimensions(dim_type, writer)?;
+            // As for MEASUREMENT below
+            if self.mc_support_data.qualifier == McObjectQualifier::ReadWrite && (self.address.is_event_relative() || self.address.is_absolute()) {
+                write!(writer, " READ_WRITE")?;
+            }
             if let Some(id) = event_id {
                 // Instances in absolute addressing mode allow the tool, in the user's responsibility, to choose a different event
                 write_ifdata_event(id, self.address.is_absolute(), writer)?;
@@ -816,6 +820,14 @@ impl McInstance {
         if ext != 0 {
             write!(writer, " ECU_ADDRESS_EXTENSION {}", ext)?;
         }
+        // An axis is writable, unless READ_ONLY
+        if mc_support_data.qualifier == McObjectQualifier::ReadOnly {
+            write!(writer, " READ_ONLY")?;
+        }
+        // An axis with an event, as XCPlite writes global AXIS_PTS
+        if let Some(id) = self.address.get_event_id() {
+            write_ifdata_event(id, false, writer)?;
+        }
         writeln!(writer, " /end AXIS_PTS")?;
         Ok(())
     }
@@ -837,6 +849,9 @@ impl McInstance {
         // Special case when value type is instance: -> INSTANCE
         if let McValueType::TypeDef(type_name) = &self.dim_type.value_type {
             write!(writer, r#"/begin INSTANCE {} "{}" {type_name} 0x{:X}"#, name, comment, addr)?;
+            if ext != 0 {
+                write!(writer, " ECU_ADDRESS_EXTENSION {}", ext)?;
+            }
             write_dimensions(dim_type, writer)?;
             writeln!(writer, r#" /end INSTANCE"#)?;
         }
@@ -885,7 +900,15 @@ impl McInstance {
                 write!(writer, " ECU_ADDRESS_EXTENSION {}", ext)?;
             }
 
-            // @@@@ TODO: Support the read only qualifier for CHARACTERISTIC self.mc_support_data.qualifier == "read_only"
+            // A characteristic is writable, unless READ_ONLY
+            if mc_support_data.qualifier == McObjectQualifier::ReadOnly {
+                write!(writer, " READ_ONLY")?;
+            }
+
+            // A characteristic with an event, as XCPlite writes global calibration parameters which are not in a calibration segment
+            if let Some(id) = self.address.get_event_id() {
+                write_ifdata_event(id, false, writer)?;
+            }
 
             writeln!(writer, " /end CHARACTERISTIC")?;
         }
@@ -1169,12 +1192,19 @@ ASAP2_VERSION 1 71
             }
         }
 
-        // Measurable objects without event_id
+        // Measurable objects without event_id, or with an event_id which is not in the event list
+        // (an A2L file loaded without event definitions), these keep their event id in the IF_DATA
         writeln!(self, "\n/* Measurements without fixed event */")?;
         for m in self.registry.instance_list.into_iter() {
-            // If without event and not explicitly a measurement object
-            if m.is_measurement_object() && m.address.get_event_id().is_none() {
-                m.write_measurement(self)?;
+            if m.is_measurement_object() {
+                match m.address.get_event_id() {
+                    None => m.write_measurement(self)?,
+                    Some(id) if self.registry.event_list.find_event_id(id).is_none() => {
+                        log::warn!("A2L writer: measurement {} has event id {id}, which is not in the event list", m.name);
+                        m.write_measurement(self)?;
+                    }
+                    Some(_) => {}
+                }
             }
         }
 
@@ -1219,13 +1249,9 @@ ASAP2_VERSION 1 71
         writeln!(self, "\n/* Axis */")?;
         for a in self.registry.instance_list.into_iter() {
             // If axis
+            // An axis with an event (a global AXIS_PTS of XCPlite, loaded from its A2L file) is written with its event, and the address
+            // of one in a calibration segment need not be segment relative (an A2L file loaded without XCPlite's segment addressing)
             if a.is_axis() {
-                // Written as a characteristic is, see below: an axis with an event (a global AXIS_PTS of XCPlite, loaded from its A2L
-                // file) is not written, and the address of one in a calibration segment need not be segment relative (an A2L file
-                // loaded without XCPlite's segment addressing)
-                if a.address.get_event_id().is_some() {
-                    continue;
-                }
                 a.write_axis(self)?;
             }
         }
@@ -1235,8 +1261,9 @@ ASAP2_VERSION 1 71
         for c in self.registry.instance_list.into_iter() {
             // If not an axis, to be sure to catch all instances and assert on inconsistencies
             if !c.is_axis() {
-                // This is the inverse condition of the one in write_a2l_measurements
-                if !(c.is_measurement_object() || c.address.get_event_id().is_some()) {
+                // This is the inverse condition of the one in write_a2l_measurements, a characteristic with an event
+                // (a global calibration parameter of XCPlite, loaded from its A2L file) is written with its event
+                if !c.is_measurement_object() {
                     c.write_characteristic(self)?;
                 }
             }

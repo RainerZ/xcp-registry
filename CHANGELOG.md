@@ -7,6 +7,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html); as long as the version is 0.x, a new
 minor version may contain breaking changes.
 
+## [0.2.2] - 2026-12-05
+
+### Fixed
+
+- A2L writer: a characteristic or axis with an event (a global calibration parameter or `AXIS_PTS` loaded from an XCPlite
+  A2L file) is written as `CHARACTERISTIC` or `AXIS_PTS` with its event as `FIXED_EVENT_LIST` in `IF_DATA XCP`.
+- A2L writer: a measurement whose event id is not in the event list (an A2L file loaded without event definitions) is
+  written with its event id, with a warning.
+- A2L writer: an `INSTANCE` of a characteristic typedef has its `ECU_ADDRESS_EXTENSION`, if not 0.
+- A2L reader and writer: the access qualifier survives an A2L round trip. A `CHARACTERISTIC` or `AXIS_PTS` is writable
+  unless `READ_ONLY`, which is loaded as `McObjectQualifier::ReadOnly` and written for it. A `MEASUREMENT` or an
+  `INSTANCE` of measurements is read only unless `READ_WRITE`, which is loaded as `McObjectQualifier::ReadWrite`; the
+  writer writes it for an `INSTANCE` too, as it did for a `MEASUREMENT`.
+
+### Changed
+
+- Tests: the fixture test `fixtures_a2l_round_trip_keeps_registry` is no longer ignored, the registry loaded from the
+  written A2L file is the registry loaded from the fixture for every fixture.
+
 ## [0.2.1] - 2026-12-05
 
 ### Added

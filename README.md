@@ -46,6 +46,14 @@ cargo clippy --workspace --all-targets --features xcp_registry/a2l_reader
 
 The A2L files in `xcp_registry/tests/fixtures/` are test cases, see the comment at the top of
 [`xcp_registry/tests/round_trip.rs`](xcp_registry/tests/round_trip.rs) for how to add one.
+Next to each `<name>.a2l` there is a `<name>.json`, the registry as it is expected to be loaded from
+the A2L file. The test fails if the loaded registry differs from it, or if it is missing. After adding
+or updating A2L files, for example regenerated from XCPlite, create or update the `.json` files with
+the environment variable `XCP_REGISTRY_UPDATE_FIXTURES` and review the result with `git diff`:
+
+```bash
+XCP_REGISTRY_UPDATE_FIXTURES=1 cargo test -p xcp_registry --features a2l_reader --test round_trip
+```
 
 Changes are listed in the [changelog](CHANGELOG.md).
 

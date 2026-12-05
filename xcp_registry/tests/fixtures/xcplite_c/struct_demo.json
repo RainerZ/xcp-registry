@@ -4,7 +4,7 @@
     "name": "struct_demo",
     "description": "created from a2lfile project struct_demo",
     "version": {
-      "epk": "18_12_34",
+      "epk": "19_30_49",
       "epk_addr": 2147483648
     }
   },
@@ -161,6 +161,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Mainloop counter",
         "min": 0.0,
         "max": 65535.0
@@ -180,6 +181,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Global measurement variable ",
         "min": 0.0,
         "max": 65535.0
@@ -188,7 +190,7 @@
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 183712,
+        "a2l_addr": 183648,
         "a2l_addr_ext": 1
       }
     },
@@ -201,6 +203,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Instance of test_struct2_t"
       },
       "address": {
@@ -220,6 +223,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Instance of test_struct1_t"
       },
       "address": {
@@ -240,6 +244,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Array [10] of struct1_t"
       },
       "address": {
@@ -259,6 +264,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Instance of test_struct2_t"
       },
       "address": {
@@ -278,6 +284,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Instance of test_struct1_t"
       },
       "address": {
@@ -298,13 +305,14 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Array [10] of struct1_t"
       },
       "address": {
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 180672,
+        "a2l_addr": 180608,
         "a2l_addr_ext": 1
       }
     },
@@ -317,6 +325,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Pointer to struct1_t on heap"
       },
       "address": {

@@ -240,7 +240,6 @@ mod fixtures {
 
     // The registry loaded from the written A2L file is the registry loaded from the fixture, the order of the instances may differ
     #[test]
-    #[ignore = "a CHARACTERISTIC with an event is loaded but not written"]
     fn fixtures_a2l_round_trip_keeps_registry() {
         for_each_fixture("fixtures_keeps_registry", |file, dir| {
             let mut reg = load_a2l(file)?;

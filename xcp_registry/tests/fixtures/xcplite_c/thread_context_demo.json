@@ -1,0 +1,1075 @@
+{
+  "application": {
+    "app_id": 0,
+    "name": "thread_context_demo",
+    "description": "created from a2lfile project thread_context_demo",
+    "version": {
+      "epk": "V103",
+      "epk_addr": 2147483648
+    }
+  },
+  "event_list": [
+    {
+      "name": "Main.spans",
+      "index": 0,
+      "id": 0,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    },
+    {
+      "name": "SigGen1.spans",
+      "index": 0,
+      "id": 1,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    },
+    {
+      "name": "SigGen2.spans",
+      "index": 0,
+      "id": 2,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    },
+    {
+      "name": "SigGen2.clip",
+      "index": 0,
+      "id": 3,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    },
+    {
+      "name": "SigGen2.siggen",
+      "index": 0,
+      "id": 4,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    },
+    {
+      "name": "SigGen1.clip",
+      "index": 0,
+      "id": 5,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    },
+    {
+      "name": "SigGen1.siggen",
+      "index": 0,
+      "id": 6,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    },
+    {
+      "name": "Mainloop.spans",
+      "index": 0,
+      "id": 7,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    },
+    {
+      "name": "Mainloop.links",
+      "index": 0,
+      "id": 8,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    },
+    {
+      "name": "Mainloop.poll",
+      "index": 0,
+      "id": 9,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    },
+    {
+      "name": "Mainloop.sample1",
+      "index": 0,
+      "id": 10,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    },
+    {
+      "name": "Mainloop.sample2",
+      "index": 0,
+      "id": 11,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    },
+    {
+      "name": "Mainloop.mainloop",
+      "index": 0,
+      "id": 12,
+      "target_cycle_time_ns": 0,
+      "function": null,
+      "unit": null,
+      "cfa": 0
+    }
+  ],
+  "cal_seg_list": [
+    {
+      "name": "epk",
+      "index": 0,
+      "addr": 2147483648,
+      "addr_ext": 0,
+      "mem_addr": 0,
+      "size": 32,
+      "number": 0
+    },
+    {
+      "name": "SigGen1",
+      "index": 1,
+      "addr": 2147549184,
+      "addr_ext": 0,
+      "mem_addr": 0,
+      "size": 56,
+      "number": 1
+    },
+    {
+      "name": "SigGen2",
+      "index": 2,
+      "addr": 2147614720,
+      "addr_ext": 0,
+      "mem_addr": 0,
+      "size": 56,
+      "number": 2
+    },
+    {
+      "name": "Mainloop",
+      "index": 3,
+      "addr": 2147680256,
+      "addr_ext": 0,
+      "mem_addr": 0,
+      "size": 4,
+      "number": 3
+    }
+  ],
+  "typedef_list": [
+    {
+      "name": "SignalParametersT",
+      "fields": [
+        {
+          "name": "signal_type",
+          "dim_type": {
+            "value_type": "Ubyte",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "0 \"SINE\" 1 \"SQUARE\" 2 \"TRIANGLE\" 3 \"SAWTOOTH\"",
+            "comment": "Signal type",
+            "min": 0.0,
+            "max": 3.0
+          },
+          "offset": 52
+        },
+        {
+          "name": "ampl",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "Volt",
+            "comment": "Amplitude",
+            "min": 0.0,
+            "max": 100.0
+          },
+          "offset": 0
+        },
+        {
+          "name": "phase",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "comment": "Phase",
+            "min": 0.0,
+            "max": 6.28319
+          },
+          "offset": 8
+        },
+        {
+          "name": "offset",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "Volt",
+            "comment": "Offset",
+            "min": -100.0,
+            "max": 100.0
+          },
+          "offset": 16
+        },
+        {
+          "name": "period",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "s",
+            "comment": "Period",
+            "min": 0.01,
+            "max": 10.0
+          },
+          "offset": 24
+        },
+        {
+          "name": "clip_min",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "Volt",
+            "comment": "Lower output limit",
+            "min": -100.0,
+            "max": 100.0
+          },
+          "offset": 32
+        },
+        {
+          "name": "clip_max",
+          "dim_type": {
+            "value_type": "Float64Ieee",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "Volt",
+            "comment": "Upper output limit",
+            "min": -100.0,
+            "max": 100.0
+          },
+          "offset": 40
+        },
+        {
+          "name": "sample_time_us",
+          "dim_type": {
+            "value_type": "Ulong",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "us",
+            "comment": "Delay time in us",
+            "min": 0.0,
+            "max": 100000.0
+          },
+          "offset": 48
+        }
+      ],
+      "size": 56
+    },
+    {
+      "name": "MainloopParametersT",
+      "fields": [
+        {
+          "name": "idle_sleep_us",
+          "dim_type": {
+            "value_type": "Ulong",
+            "x_dim": 1,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Characteristic",
+            "unit": "us",
+            "comment": "Main loop sleep time when there are no samples",
+            "min": 0.0,
+            "max": 100000.0
+          },
+          "offset": 0
+        }
+      ],
+      "size": 4
+    }
+  ],
+  "instance_list": [
+    {
+      "name": "Main.span",
+      "dim_type": {
+        "value_type": "Uword"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "0 \"none\" 1 \"initialize\" 2 \"poll_loop\" 3 \"get_channel1\" 4 \"get_channel2\" 5 \"analyze\" 6 \"clip\" 7 \"poll\" 8 \"task\" 9 \"calc\"",
+        "comment": "Current span",
+        "min": 0.0,
+        "max": 9.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 4,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "Main.level",
+      "dim_type": {
+        "value_type": "Uword"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Current span nesting level",
+        "min": 0.0,
+        "max": 255.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 6,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "Main.span_dt",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "ns",
+        "comment": "Duration of the span that ended",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "SigGen1.span",
+      "dim_type": {
+        "value_type": "Uword"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "0 \"none\" 1 \"initialize\" 2 \"poll_loop\" 3 \"get_channel1\" 4 \"get_channel2\" 5 \"analyze\" 6 \"clip\" 7 \"poll\" 8 \"task\" 9 \"calc\"",
+        "comment": "Current span",
+        "min": 0.0,
+        "max": 9.0
+      },
+      "address": {
+        "event_id": 1,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 4194308,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "SigGen1.level",
+      "dim_type": {
+        "value_type": "Uword"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Current span nesting level",
+        "min": 0.0,
+        "max": 255.0
+      },
+      "address": {
+        "event_id": 1,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 4194310,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "SigGen1.span_dt",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "ns",
+        "comment": "Duration of the span that ended",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 1,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 4194304,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "SigGen2.span",
+      "dim_type": {
+        "value_type": "Uword"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "0 \"none\" 1 \"initialize\" 2 \"poll_loop\" 3 \"get_channel1\" 4 \"get_channel2\" 5 \"analyze\" 6 \"clip\" 7 \"poll\" 8 \"task\" 9 \"calc\"",
+        "comment": "Current span",
+        "min": 0.0,
+        "max": 9.0
+      },
+      "address": {
+        "event_id": 2,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 8388612,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "SigGen2.level",
+      "dim_type": {
+        "value_type": "Uword"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Current span nesting level",
+        "min": 0.0,
+        "max": 255.0
+      },
+      "address": {
+        "event_id": 2,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 8388614,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "SigGen2.span_dt",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "ns",
+        "comment": "Duration of the span that ended",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 2,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 8388608,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "SigGen2.clipped",
+      "dim_type": {
+        "value_type": "Ubyte"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Clip function clipped input",
+        "min": 0.0,
+        "max": 255.0
+      },
+      "address": {
+        "event_id": 3,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 12582912,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "SigGen2.value_",
+      "dim_type": {
+        "value_type": "Float64Ieee"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "Volt",
+        "comment": "Signal generator output",
+        "min": -100.0,
+        "max": 100.0
+      },
+      "address": {
+        "event_id": 4,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 16777216,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "SigGen2.time_us",
+      "dim_type": {
+        "value_type": "Ulonglong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "us",
+        "comment": "Time stamp of the sample, clockGetMonotonicUs()",
+        "min": 0.0,
+        "max": 1e+18
+      },
+      "address": {
+        "event_id": 4,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 16777216,
+        "a2l_addr_ext": 4
+      }
+    },
+    {
+      "name": "SigGen2.queue_level",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Number of unread samples in the output queue after the push",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 4,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 16777216,
+        "a2l_addr_ext": 5
+      }
+    },
+    {
+      "name": "SigGen2.overflows_",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Number of samples dropped because the output queue was full",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 4,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 16777216,
+        "a2l_addr_ext": 6
+      }
+    },
+    {
+      "name": "SigGen1.clipped",
+      "dim_type": {
+        "value_type": "Ubyte"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Clip function clipped input",
+        "min": 0.0,
+        "max": 255.0
+      },
+      "address": {
+        "event_id": 5,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 20971520,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "SigGen1.value_",
+      "dim_type": {
+        "value_type": "Float64Ieee"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "Volt",
+        "comment": "Signal generator output",
+        "min": -100.0,
+        "max": 100.0
+      },
+      "address": {
+        "event_id": 6,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 25165824,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "SigGen1.time_us",
+      "dim_type": {
+        "value_type": "Ulonglong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "us",
+        "comment": "Time stamp of the sample, clockGetMonotonicUs()",
+        "min": 0.0,
+        "max": 1e+18
+      },
+      "address": {
+        "event_id": 6,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 25165824,
+        "a2l_addr_ext": 4
+      }
+    },
+    {
+      "name": "SigGen1.queue_level",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Number of unread samples in the output queue after the push",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 6,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 25165824,
+        "a2l_addr_ext": 5
+      }
+    },
+    {
+      "name": "SigGen1.overflows_",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Number of samples dropped because the output queue was full",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 6,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 25165824,
+        "a2l_addr_ext": 6
+      }
+    },
+    {
+      "name": "Mainloop.span",
+      "dim_type": {
+        "value_type": "Uword"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "0 \"none\" 1 \"initialize\" 2 \"poll_loop\" 3 \"get_channel1\" 4 \"get_channel2\" 5 \"analyze\" 6 \"clip\" 7 \"poll\" 8 \"task\" 9 \"calc\"",
+        "comment": "Current span",
+        "min": 0.0,
+        "max": 9.0
+      },
+      "address": {
+        "event_id": 7,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 29360132,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "Mainloop.level",
+      "dim_type": {
+        "value_type": "Uword"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Current span nesting level",
+        "min": 0.0,
+        "max": 255.0
+      },
+      "address": {
+        "event_id": 7,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 29360134,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "Mainloop.span_dt",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "ns",
+        "comment": "Duration of the span that ended",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 7,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 29360128,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "Mainloop.link_context",
+      "dim_type": {
+        "value_type": "Uword"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "0 \"none\" 1 \"Main\" 2 \"SigGen1\" 3 \"SigGen2\" 4 \"Mainloop\"",
+        "comment": "Context of the linked producer span",
+        "min": 0.0,
+        "max": 8.0
+      },
+      "address": {
+        "event_id": 8,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 33554440,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "Mainloop.link_span",
+      "dim_type": {
+        "value_type": "Uword"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "0 \"none\" 1 \"initialize\" 2 \"poll_loop\" 3 \"get_channel1\" 4 \"get_channel2\" 5 \"analyze\" 6 \"clip\" 7 \"poll\" 8 \"task\" 9 \"calc\"",
+        "comment": "Linked producer span",
+        "min": 0.0,
+        "max": 9.0
+      },
+      "address": {
+        "event_id": 8,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 33554442,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "Mainloop.link_time",
+      "dim_type": {
+        "value_type": "Ulonglong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Timestamp of the capture of the link in the producer span, in DAQ timestamp ticks",
+        "min": 0.0,
+        "max": 1.84467e+19
+      },
+      "address": {
+        "event_id": 8,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 33554432,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "Mainloop.polled",
+      "dim_type": {
+        "value_type": "Float64Ieee"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "Volt",
+        "comment": "Value polled by another thread",
+        "min": -100.0,
+        "max": 100.0
+      },
+      "address": {
+        "event_id": 9,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 37748736,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "Mainloop.value1",
+      "dim_type": {
+        "value_type": "Float64Ieee"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "Volt",
+        "comment": "Sample value of signal generator 1",
+        "min": -100.0,
+        "max": 100.0
+      },
+      "address": {
+        "event_id": 10,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 41943040,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "Mainloop.latency1",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "us",
+        "comment": "Sample latency of signal generator 1",
+        "min": 0.0,
+        "max": 100000.0
+      },
+      "address": {
+        "event_id": 10,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 41943040,
+        "a2l_addr_ext": 4
+      }
+    },
+    {
+      "name": "Mainloop.dropped1",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Samples of signal generator 1 dropped before this sample",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 10,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 41943040,
+        "a2l_addr_ext": 5
+      }
+    },
+    {
+      "name": "Mainloop.value2",
+      "dim_type": {
+        "value_type": "Float64Ieee"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "Volt",
+        "comment": "Sample value of signal generator 2",
+        "min": -100.0,
+        "max": 100.0
+      },
+      "address": {
+        "event_id": 11,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 46137344,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "Mainloop.latency2",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "us",
+        "comment": "Sample latency of signal generator 2",
+        "min": 0.0,
+        "max": 100000.0
+      },
+      "address": {
+        "event_id": 11,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 46137344,
+        "a2l_addr_ext": 4
+      }
+    },
+    {
+      "name": "Mainloop.dropped2",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Samples of signal generator 2 dropped before this sample",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 11,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 46137344,
+        "a2l_addr_ext": 5
+      }
+    },
+    {
+      "name": "Mainloop.channel1",
+      "dim_type": {
+        "value_type": "Float64Ieee"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "Volt",
+        "comment": "Latest value of signal generator 1",
+        "min": -100.0,
+        "max": 100.0
+      },
+      "address": {
+        "event_id": 12,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 50331648,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "Mainloop.channel2",
+      "dim_type": {
+        "value_type": "Float64Ieee"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "unit": "Volt",
+        "comment": "Latest value of signal generator 2",
+        "min": -100.0,
+        "max": 100.0
+      },
+      "address": {
+        "event_id": 12,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 50331648,
+        "a2l_addr_ext": 4
+      }
+    },
+    {
+      "name": "SigGen1",
+      "dim_type": {
+        "value_type": {
+          "TypeDef": "SignalParametersT"
+        }
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "Signal parameters for the signal generator"
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147549184
+      }
+    },
+    {
+      "name": "SigGen2",
+      "dim_type": {
+        "value_type": {
+          "TypeDef": "SignalParametersT"
+        }
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "Signal parameters for the signal generator"
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147614720
+      }
+    },
+    {
+      "name": "Mainloop",
+      "dim_type": {
+        "value_type": {
+          "TypeDef": "MainloopParametersT"
+        }
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "Main loop parameters"
+      },
+      "address": {
+        "addr_mode": "A2l",
+        "a2l_addr": 2147680256
+      }
+    }
+  ]
+}

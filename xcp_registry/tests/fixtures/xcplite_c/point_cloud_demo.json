@@ -4,7 +4,7 @@
     "name": "point_cloud_demo",
     "description": "created from a2lfile project point_cloud_demo",
     "version": {
-      "epk": "11_11_01",
+      "epk": "19_30_50",
       "epk_addr": 2147483648
     }
   },
@@ -471,6 +471,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Number of points in the point cloud",
         "min": 0.0,
         "max": 65535.0
@@ -489,6 +490,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "VLSD length",
         "min": 0.0,
         "max": 4294970000.0
@@ -564,6 +566,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Points of the point cloud, fixed size"
       },
       "address": {

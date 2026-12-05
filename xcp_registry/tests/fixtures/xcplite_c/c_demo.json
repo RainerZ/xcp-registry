@@ -4,7 +4,7 @@
     "name": "c_demo",
     "description": "created from a2lfile project c_demo",
     "version": {
-      "epk": "21_38_16",
+      "epk": "V2.1.10",
       "epk_addr": 2147483648
     }
   },
@@ -26,7 +26,7 @@
       "addr": 2147483648,
       "addr_ext": 0,
       "mem_addr": 0,
-      "size": 8,
+      "size": 32,
       "number": 0
     },
     {
@@ -83,7 +83,7 @@
           "mc_support_data": {
             "object_type": "Characteristic",
             "min": 0.0,
-            "max": 2000.0
+            "max": 10000.0
           },
           "offset": 0
         },
@@ -130,12 +130,28 @@
           "mc_support_data": {
             "object_type": "Characteristic",
             "unit": "Volt",
-            "comment": "Demo curve with fixed axis",
+            "comment": "Demo curve with shared axis curve_axis",
             "min": 0.0,
             "max": 1000.0,
-            "x_axis_conv": "NO_COMPU_METHOD"
+            "x_axis_ref": "THIS.curve_axis"
           },
           "offset": 76
+        },
+        {
+          "name": "curve_axis",
+          "dim_type": {
+            "value_type": "Float32Ieee",
+            "x_dim": 8,
+            "y_dim": 1
+          },
+          "mc_support_data": {
+            "object_type": "Axis",
+            "unit": "Nm",
+            "comment": "Demo axis for curve",
+            "min": 0.0,
+            "max": 20.0
+          },
+          "offset": 108
         }
       ],
       "size": 140
@@ -153,8 +169,8 @@
           "mc_support_data": {
             "object_type": "Measurement",
             "comment": "Test byte for calibration consistency test",
-            "min": 0.0,
-            "max": 0.0
+            "min": -128.0,
+            "max": 127.0
           },
           "offset": 8
         },
@@ -168,8 +184,8 @@
           "mc_support_data": {
             "object_type": "Measurement",
             "comment": "Test byte for calibration consistency test",
-            "min": 0.0,
-            "max": 0.0
+            "min": -128.0,
+            "max": 127.0
           },
           "offset": 9
         },
@@ -184,7 +200,7 @@
             "object_type": "Measurement",
             "comment": "Maximum counter value",
             "min": 0.0,
-            "max": 0.0
+            "max": 65535.0
           },
           "offset": 0
         },
@@ -199,7 +215,7 @@
             "object_type": "Measurement",
             "comment": "Mainloop delay time in us",
             "min": 0.0,
-            "max": 0.0
+            "max": 4294970000.0
           },
           "offset": 4
         }
@@ -208,6 +224,82 @@
     }
   ],
   "instance_list": [
+    {
+      "name": "g_param8",
+      "dim_type": {
+        "value_type": "Ubyte"
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "test calibration parameter without calibration segment",
+        "min": 0.0,
+        "max": 255.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 196608,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "g_param16",
+      "dim_type": {
+        "value_type": "Uword"
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "test calibration parameter without calibration segment",
+        "min": 0.0,
+        "max": 65535.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 196610,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "g_param32",
+      "dim_type": {
+        "value_type": "Ulong"
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "test calibration parameter without calibration segment",
+        "min": 0.0,
+        "max": 4294970000.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 196612,
+        "a2l_addr_ext": 3
+      }
+    },
+    {
+      "name": "g_param64",
+      "dim_type": {
+        "value_type": "Ulonglong"
+      },
+      "mc_support_data": {
+        "object_type": "Characteristic",
+        "comment": "test calibration parameter without calibration segment",
+        "min": 0.0,
+        "max": 1e+20
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 196616,
+        "a2l_addr_ext": 3
+      }
+    },
     {
       "name": "array_f32",
       "dim_type": {
@@ -250,21 +342,22 @@
       }
     },
     {
-      "name": "counter",
+      "name": "g_param_sum",
       "dim_type": {
-        "value_type": "Uword"
+        "value_type": "Ulonglong"
       },
       "mc_support_data": {
         "object_type": "Measurement",
-        "comment": "Mainloop counter",
+        "qualifier": "ReadWrite",
+        "comment": "Sum of g_paramxx for consistency check",
         "min": 0.0,
-        "max": 65535.0
+        "max": 1000000000000.0
       },
       "address": {
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 1734011510,
+        "a2l_addr": 196728,
         "a2l_addr_ext": 1
       }
     },
@@ -275,6 +368,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": 0.0,
         "max": 255.0
@@ -283,7 +377,7 @@
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 163928,
+        "a2l_addr": 196696,
         "a2l_addr_ext": 1
       }
     },
@@ -294,6 +388,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": 0.0,
         "max": 65535.0
@@ -302,7 +397,7 @@
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 163930,
+        "a2l_addr": 196698,
         "a2l_addr_ext": 1
       }
     },
@@ -313,6 +408,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": 0.0,
         "max": 4294970000.0
@@ -321,7 +417,7 @@
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 163932,
+        "a2l_addr": 196700,
         "a2l_addr_ext": 1
       }
     },
@@ -332,6 +428,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": 0.0,
         "max": 1000000000000.0
@@ -340,7 +437,7 @@
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 163936,
+        "a2l_addr": 196704,
         "a2l_addr_ext": 1
       }
     },
@@ -351,6 +448,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": -128.0,
         "max": 127.0
@@ -359,7 +457,7 @@
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 163944,
+        "a2l_addr": 196712,
         "a2l_addr_ext": 1
       }
     },
@@ -370,6 +468,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": -32768.0,
         "max": 32767.0
@@ -378,7 +477,7 @@
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 163946,
+        "a2l_addr": 196714,
         "a2l_addr_ext": 1
       }
     },
@@ -389,6 +488,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": -2147480000.0,
         "max": 2147480000.0
@@ -397,7 +497,7 @@
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 163948,
+        "a2l_addr": 196716,
         "a2l_addr_ext": 1
       }
     },
@@ -408,6 +508,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": -1000000000000.0,
         "max": 1000000000000.0
@@ -416,8 +517,28 @@
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 163952,
+        "a2l_addr": 196720,
         "a2l_addr_ext": 1
+      }
+    },
+    {
+      "name": "counter",
+      "dim_type": {
+        "value_type": "Uword"
+      },
+      "mc_support_data": {
+        "object_type": "Measurement",
+        "qualifier": "ReadWrite",
+        "comment": "Mainloop counter",
+        "min": 0.0,
+        "max": 65535.0
+      },
+      "address": {
+        "event_id": 0,
+        "addr_offset": 0,
+        "addr_mode": "A2lEvent",
+        "a2l_addr": 65190,
+        "a2l_addr_ext": 2
       }
     },
     {
@@ -427,6 +548,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": 0.0,
         "max": 255.0
@@ -446,6 +568,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": 0.0,
         "max": 65535.0
@@ -465,6 +588,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": 0.0,
         "max": 4294970000.0
@@ -484,6 +608,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": 0.0,
         "max": 1000000000000.0
@@ -503,6 +628,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": -128.0,
         "max": 127.0
@@ -522,6 +648,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": -32768.0,
         "max": 32767.0
@@ -541,6 +668,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": -2147480000.0,
         "max": 2147480000.0
@@ -560,6 +688,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Measurement variable",
         "min": -1000000000000.0,
         "max": 1000000000000.0
@@ -597,13 +726,14 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "A copy of the current calibration parameters"
       },
       "address": {
         "event_id": 0,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 172656,
+        "a2l_addr": 220560,
         "a2l_addr_ext": 1
       }
     }

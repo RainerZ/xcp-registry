@@ -4,7 +4,7 @@
     "name": "hello_xcp",
     "description": "created from a2lfile project hello_xcp",
     "version": {
-      "epk": "21_38_16",
+      "epk": "V2.3",
       "epk_addr": 2147483648
     }
   },
@@ -35,7 +35,7 @@
       "addr": 2147483648,
       "addr_ext": 0,
       "mem_addr": 0,
-      "size": 8,
+      "size": 32,
       "number": 0
     },
     {
@@ -63,7 +63,7 @@
       },
       "address": {
         "addr_mode": "A2l",
-        "a2l_addr": 2147549184
+        "a2l_addr": 2147549188
       }
     },
     {
@@ -76,11 +76,11 @@
         "unit": "us",
         "comment": "Mainloop delay time in us",
         "min": 0.0,
-        "max": 999999.0
+        "max": 500000.0
       },
       "address": {
         "addr_mode": "A2l",
-        "a2l_addr": 2147549188
+        "a2l_addr": 2147549184
       }
     },
     {
@@ -107,6 +107,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Parameter t1 in function calc_power",
         "min": 0.0,
         "max": 255.0
@@ -126,6 +127,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Parameter t2 in function calc_power",
         "min": 0.0,
         "max": 255.0
@@ -145,6 +147,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Local variable diff temperature in function calc_power",
         "min": -1000000000000.0,
         "max": 1000000000000.0
@@ -164,6 +167,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Local variable calculated heat power in function calc_power",
         "min": -1000000000000.0,
         "max": 1000000000000.0
@@ -183,16 +187,17 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "offset": -55.0,
         "comment": "Temperature in °C read from outside sensor",
-        "min": -20.0,
-        "max": 50.0
+        "min": -55.0,
+        "max": 200.0
       },
       "address": {
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 147458,
+        "a2l_addr": 180224,
         "a2l_addr_ext": 1
       }
     },
@@ -203,16 +208,17 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "offset": -55.0,
         "comment": "Temperature in °C read from inside sensor",
-        "min": 0.0,
-        "max": 40.0
+        "min": -55.0,
+        "max": 200.0
       },
       "address": {
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 147459,
+        "a2l_addr": 180225,
         "a2l_addr_ext": 1
       }
     },
@@ -223,6 +229,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "unit": "kWh",
         "comment": "Accumulated heat energy in kWh",
         "min": 0.0,
@@ -232,7 +239,7 @@
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 147552,
+        "a2l_addr": 180296,
         "a2l_addr_ext": 1
       }
     },
@@ -243,6 +250,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Global free running counter",
         "min": 0.0,
         "max": 4294970000.0
@@ -251,7 +259,7 @@
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 147560,
+        "a2l_addr": 180304,
         "a2l_addr_ext": 1
       }
     },
@@ -262,6 +270,7 @@
       },
       "mc_support_data": {
         "object_type": "Measurement",
+        "qualifier": "ReadWrite",
         "comment": "Mainloop counter",
         "min": 0.0,
         "max": 65535.0
@@ -270,7 +279,7 @@
         "event_id": 1,
         "addr_offset": 0,
         "addr_mode": "A2lEvent",
-        "a2l_addr": 131062,
+        "a2l_addr": 4259818,
         "a2l_addr_ext": 2
       }
     }
